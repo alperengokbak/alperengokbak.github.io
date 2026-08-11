@@ -19,6 +19,18 @@
 .reveal:nth-child(9) { transition-delay: 0.64s; }
 .reveal:nth-child(10) { transition-delay: 0.72s; }
 
+/* Marks the 400px scroll depth for BackToTop's observer. Absolute inside the
+   `relative` .site-shell, so it measures from the top of the page, not the viewport. */
+.back-to-top-sentinel {
+  position: absolute;
+  top: 400px;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .back-to-top {
   position: fixed;
   bottom: 2rem;
