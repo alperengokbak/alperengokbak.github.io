@@ -12,7 +12,8 @@ export default [
   js.configs.recommended,
   react.configs.flat.recommended,
   react.configs.flat["jsx-runtime"],
-  reactHooks.configs["recommended-latest"],
+  // v7 moved the flat-config presets under `flat`; the top-level ones are eslintrc shape.
+  reactHooks.configs.flat["recommended-latest"],
 
   {
     files: ["**/*.{js,jsx}"],
