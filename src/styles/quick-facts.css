@@ -12,7 +12,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.25), transparent 45%);
+  background: radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.25), transparent 45%);
   opacity: 0;
   transition: opacity 0.3s ease;
 }

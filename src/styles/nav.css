@@ -162,7 +162,7 @@
 .mobile-link::after {
   content: "";
   @apply absolute left-0 right-0 bottom-2 h-0.5 origin-left scale-x-0 transition duration-200 ease-out;
-  background-color: rgba(251, 146, 60, 0.9);
+  background-color: rgb(var(--accent-rgb) / 0.9);
 }
 
 .mobile-link:hover,
@@ -206,7 +206,7 @@
 
 .nav-link-active::after {
   @apply scale-x-100;
-  background-color: rgba(251, 146, 60, 0.9);
+  background-color: rgb(var(--accent-rgb) / 0.9);
 }
 
 .nav-actions {

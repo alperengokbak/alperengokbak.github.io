@@ -8,13 +8,16 @@ export default {
     },
     extend: {
       colors: {
+        // Read from theme.css rather than repeating the hex, so accent utilities follow
+        // the active theme. <alpha-value> is what keeps `border-accent/60` working.
         accent: {
-          DEFAULT: "#f97316",
-          soft: "#fed7aa",
+          DEFAULT: "rgb(var(--accent-rgb) / <alpha-value>)",
+          soft: "rgb(var(--accent-soft-rgb) / <alpha-value>)",
         },
       },
       boxShadow: {
-        glow: "0 0 35px rgba(249, 115, 22, 0.35)",
+        // Same accent token, so the glow tracks the theme instead of staying orange.
+        glow: "0 0 35px rgb(var(--accent-rgb) / 0.35)",
         overlay: "0 25px 80px rgba(2, 6, 23, 0.6)",
       },
     },

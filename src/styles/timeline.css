@@ -9,7 +9,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(180deg, rgb(var(--overlay-rgb) / 0), rgba(251, 146, 60, 0.8));
+  background: linear-gradient(180deg, rgb(var(--overlay-rgb) / 0), rgb(var(--accent-rgb) / 0.8));
 }
 
 .timeline-item {
