@@ -173,21 +173,23 @@ To refresh the fonts: `node scripts/fetch-fonts.mjs`.
 
 ## Known issues
 
-`npm audit` reports 8 high-severity advisories from two roots. **Do not run
-`npm audit fix --force` on either** — it makes both worse. Verified, not assumed:
+`npm audit` is clean: **0 vulnerabilities**. Both advisories previously documented here
+were cleared by a plain `npm audit fix`, which touched only `package-lock.json` and left
+the built bundle byte-identical:
 
-**1. `brace-expansion` DoS via `minimatch` (7 of the 8).** Dev-only: it lives in ESLint's
-glob matcher and never reaches the shipped bundle. `--force` downgrades
-`eslint-plugin-react` to 7.22.0. Overriding `brace-expansion` to the patched `5.0.8` also
-fails — v5 changed its export shape, so `minimatch@3` throws `expand is not a function`
-and the linter stops running entirely. A clean `npm audit` is not worth a dead lint gate.
-Revisit when ESLint ships a bumped `minimatch`.
+- **`brace-expansion` DoS via `minimatch`.** Upstream published a patched `1.1.18` in the
+  1.x line, so it resolves in place. The old workaround of overriding to `5.0.8` is no
+  longer needed and should not be revived: v5 changed its export shape, `minimatch@3`
+  throws `expand is not a function`, and the lint gate dies.
+- **React Router RSC-mode CSRF (`GHSA-qwww-vcr4-c8h2`).** Was never reachable here (it
+  needs RSC server actions; this is a static client-side SPA), and no longer reported on
+  `react-router-dom@7.18.2`.
 
-**2. React Router RSC-mode CSRF (`GHSA-qwww-vcr4-c8h2`).** Requires RSC server actions;
-this is a static client-side SPA with no server, so it is not reachable here. `--force`
-pins to 7.11.0, which is *strictly worse* — that version carries five advisories including
-an `unstable_` RSC XSS, an SSR XSS in `ScrollRestoration`, two open-redirect XSS issues,
-and a turbo-stream RCE, all of which 7.18.x fixes. Stay on latest 7.x.
+**Still do not run `npm audit fix --force`.** Plain `npm audit fix` is safe and is what
+cleared these. `--force` downgrades `eslint-plugin-react` to 7.22.0 and pins react-router
+to 7.11.0, which is *strictly worse*: that version carries five advisories including an
+`unstable_` RSC XSS, an SSR XSS in `ScrollRestoration`, two open-redirect XSS issues, and
+a turbo-stream RCE, all of which 7.18.x fixes. Stay on latest 7.x.
 
 ## License
 
