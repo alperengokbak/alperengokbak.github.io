@@ -7,8 +7,6 @@ export default function Blogs() {
   return (
     <section className="section-shell" id="blogs">
       <div className="section-header">
-        <p className="eyebrow">{t("sections.blogsEyebrow")}</p>
-
         <h2 className="section-title">{t("sections.blogsTitle")}</h2>
 
         <p className="section-blurb">

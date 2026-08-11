@@ -136,3 +136,9 @@
   @apply text-[15px];
   color: var(--text-secondary);
 }
+
+/* The contact form is a narrow centred column, so the section header matches its width
+   rather than the page-wide default. */
+#contact {
+  --section-width: 620px;
+}

@@ -6,12 +6,10 @@ const ExperienceTimeline = () => {
   return (
     <section className="section-shell" id="experience">
       <div className="section-header">
-        <p className="eyebrow">{t("sections.experienceEyebrow")}</p>
-
         <h2 className="section-title">{t("sections.experienceTitle")}</h2>
 
         <p className="section-blurb">
-          A career progression from Full-Stack development into DevOps, Cloud, and Solutions Architect roles — designing and delivering Azure, AWS, Terraform, and Kubernetes platforms for enterprise customers.
+          A career progression from Full-Stack development into DevOps, Cloud, and Solutions Architect roles, designing and delivering Azure, AWS, Terraform, and Kubernetes platforms for enterprise customers.
         </p>
 
       </div>
@@ -33,7 +31,7 @@ const ExperienceTimeline = () => {
                   />
                 ) : null}
                 <div className="flex flex-col gap-1 text-left">
-                  <div className="text-sm font-semibold text-accent-soft/90 tracking-[0.3em] uppercase">{item.period}</div>
+                  <div className="text-sm font-semibold text-accent-soft/90 tracking-[0.3em] uppercase tabular-nums">{item.period}</div>
 
                   <h3 className="timeline-title">{item.title}</h3>
 

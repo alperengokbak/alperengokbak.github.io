@@ -6,8 +6,6 @@ const Certificates = () => {
   return (
     <section className="section-shell" id="certificates">
       <div className="section-header">
-        <p className="eyebrow">{t("sections.certificatesEyebrow")}</p>
-
         <h2 className="section-title">{t("sections.certificatesTitle")}</h2>
 
         <p className="section-blurb">

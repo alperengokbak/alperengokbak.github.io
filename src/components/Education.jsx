@@ -6,13 +6,11 @@ const Education = () => {
   return (
     <section className="section-shell" id="education">
       <div className="section-header">
-        <p className="eyebrow">{t("sections.educationEyebrow")}</p>
-
         <h2 className="section-title">{t("sections.educationTitle")}</h2>
 
         {}
         <p className="section-blurb">
-          Where the engineering fundamentals were built, and where they go next — from a cloud-AI capstone to a master&apos;s in network architecture.
+          Where the engineering fundamentals were built, and where they go next: from a cloud-AI capstone to a master&apos;s in network architecture.
         </p>
 
       </div>
@@ -27,7 +25,7 @@ const Education = () => {
                   <img className="timeline-logo" src={item.logo} alt={`${item.location} logo`} width="56" height="56" loading="lazy" />
                 ) : null}
                 <div className="flex flex-col gap-1 text-left">
-                  <div className="text-sm font-semibold text-accent-soft/90 tracking-[0.3em] uppercase">{item.period}</div>
+                  <div className="text-sm font-semibold text-accent-soft/90 tracking-[0.3em] uppercase tabular-nums">{item.period}</div>
 
                   <h3 className="timeline-title">{item.title}</h3>
 

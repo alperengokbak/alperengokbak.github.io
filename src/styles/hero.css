@@ -1,5 +1,5 @@
 .hero-stage {
-  @apply relative min-h-screen overflow-hidden;
+  @apply relative min-h-[100dvh] overflow-hidden;
   color: var(--text-primary);
   background: radial-gradient(circle at 10% 20%, var(--hero-wash-warm), transparent 45%),
     radial-gradient(circle at 80% 0%, var(--hero-wash-cool), transparent 55%),
@@ -23,7 +23,7 @@
 }
 
 .hero-shell {
-  @apply relative z-10 flex min-h-screen w-full items-center justify-center px-4 pb-20 pt-32;
+  @apply relative z-10 flex min-h-[100dvh] w-full items-center justify-center px-4 pb-20 pt-32;
 }
 
 .hero-inner {
@@ -77,9 +77,8 @@
   color: var(--text-primary);
 }
 
-.hero-role-dynamic {
-  @apply capitalize;
-}
+/* No `capitalize` here: the role strings arrive already cased from the locale file.
+   CSS capitalize rendered "DevOps Engineer" as "Devops Engineer". */
 
 .hero-role-cursor {
   color: var(--text-strong);

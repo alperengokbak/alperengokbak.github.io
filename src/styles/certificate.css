@@ -39,3 +39,8 @@
 .certificate-badge {
   @apply h-16 w-auto flex-shrink-0 object-contain;
 }
+
+/* Grid above is max-w-5xl; keep the header on the same edge. */
+#certificates {
+  --section-width: 64rem;
+}

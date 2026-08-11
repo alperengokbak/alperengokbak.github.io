@@ -6,8 +6,6 @@ const SkillHighlights = () => {
   return (
     <section className="section-shell" id="skills">
       <div className="section-header">
-        <p className="eyebrow">{t("sections.skillsEyebrow")}</p>
-
         <h2 className="section-title">{t("sections.skillsTitle")}</h2>
 
         <p className="section-blurb">

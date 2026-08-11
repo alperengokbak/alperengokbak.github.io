@@ -22,12 +22,20 @@ import { CONTACT_EMAIL } from "../lib/contact.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const mainRef = useScrollReveal();
   const [emailCopied, copyEmail] = useCopyToClipboard();
 
+  // Driven off the same string as the sr-only line below, so the visible roles and the
+  // accessible ones can't drift apart and both follow the active locale.
+  const roles = t("hero.roles").split(",").map((role) => role.trim());
+
   return (
     <div className="site-shell">
+      <a href="#main-content" className="skip-link">
+        {t("nav.skipToContent")}
+      </a>
+
       <section className="hero-stage" id="top">
         {}
         <img
@@ -80,8 +88,9 @@ export default function Home() {
 
               <div className="hero-role" aria-hidden="true">
                 <Typewriter
+                  key={locale}
                   options={{
-                    strings: ["devops engineer", "solutions architect", "software engineer"],
+                    strings: roles,
                     autoStart: true,
                     loop: true,
                     delay: 65,
@@ -124,7 +133,7 @@ export default function Home() {
 
       </section>
 
-      <main className="site-content" ref={mainRef}>
+      <main className="site-content" id="main-content" ref={mainRef}>
         <div className="reveal"><QuickFacts /></div>
 
         <div className="reveal"><SkillHighlights /></div>

@@ -1,9 +1,17 @@
 .section-shell {
-  @apply relative z-10 flex flex-col items-center gap-8 px-4 py-16 text-center;
+  @apply relative z-10 flex flex-col items-center gap-8 px-4 py-16;
+
+  /* How wide this section's content is. The header matches it so the two share a left
+     edge. Sections whose content is narrower override this in their own stylesheet;
+     without that the header hangs out past the content it belongs to. */
+  --section-width: 72rem;
 }
 
+/* Left-aligned and width-matched to the content below, so a section header shares an
+   edge with it instead of sitting on a second, competing axis. */
 .section-header {
-  @apply flex flex-col items-center gap-3 text-center;
+  @apply flex w-full flex-col gap-3 text-left;
+  max-width: var(--section-width);
 }
 
 .eyebrow {
@@ -15,7 +23,9 @@
   color: var(--text-strong);
 }
 
+/* ~70 characters at this size. Narrower than this and the line ends far short of the
+   grid below, which reads as truncated rather than as a deliberate measure. */
 .section-blurb {
-  @apply max-w-3xl text-lg md:text-xl;
+  @apply max-w-[70ch] text-lg md:text-xl;
   color: var(--text-secondary);
 }

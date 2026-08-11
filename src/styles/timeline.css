@@ -71,3 +71,9 @@
     @apply pb-6 pl-0;
   }
 }
+
+/* Both timelines are max-w-5xl; keep their headers on the same edge. */
+#experience,
+#education {
+  --section-width: 64rem;
+}

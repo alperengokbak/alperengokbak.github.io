@@ -85,8 +85,6 @@ const ConnectSection = () => {
   return (
     <section className="section-shell" id="contact">
       <div className="section-header">
-        <p className="eyebrow">{t("sections.contactEyebrow")}</p>
-
         <h2 className="section-title">{t("sections.contactTitle")}</h2>
 
         <p className="section-blurb">{t("sections.contactBlurb")}</p>
