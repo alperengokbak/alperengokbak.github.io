@@ -9,6 +9,17 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # Lets sync-blogs.yml publish straight after it commits new posts. Without this the
+  # sync lands in the repo and waits for the next human push, because pushes made with
+  # GITHUB_TOKEN deliberately do not trigger workflows.
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Git ref to build. Defaults to the commit that triggered the run.'
+        type: string
+        required: false
+        default: ''
+
 # Sets the GITHUB_TOKEN permissions to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -30,6 +41,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # A reusable-workflow call runs at the caller's SHA, which for sync-blogs is
+          # the commit *before* it pushed. Callers pass a ref so the build includes it.
+          ref: ${{ inputs.ref || github.sha }}
       - name: Set up Node
         uses: actions/setup-node@v4
         with:

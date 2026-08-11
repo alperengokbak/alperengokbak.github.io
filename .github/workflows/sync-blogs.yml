@@ -6,9 +6,12 @@ on:
     - cron: '15 5 * * *'
   workflow_dispatch:
 
-# Only what the commit needs.
+# contents: write for the sync commit. pages/id-token are required by deploy.yml, which
+# this workflow calls; a reusable workflow cannot hold more permission than its caller.
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: 'sync-blogs'
@@ -17,6 +20,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,9 +45,11 @@ jobs:
           npm run build
 
       - name: Commit if anything changed
+        id: commit
         run: |
           if [ -z "$(git status --porcelain src/data/blogs.generated.js src/assets/blog-covers/generated)" ]; then
             echo "No blog changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -50,8 +57,23 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/blogs.generated.js src/assets/blog-covers/generated
 
-          # GITHUB_TOKEN pushes do not trigger other workflows, so this cannot loop
-          # into deploy.yml. Deployment happens on the next real push, or dispatch
-          # "Deploy static content to Pages" manually to publish immediately.
+          # GITHUB_TOKEN pushes do not trigger other workflows, so this push cannot loop
+          # back into deploy.yml on its own. The publish job below calls deploy.yml
+          # explicitly instead, which is what actually gets new posts onto the site.
           git commit -m "chore: sync blog posts from Medium"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  # Only runs when the sync actually committed something.
+  publish:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # Build main's tip, not the caller's SHA, so the commit just pushed is included.
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: main
+    secrets: inherit
