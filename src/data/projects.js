@@ -46,19 +46,10 @@ export const projects = [
     timeframe: "Internship Challenge",
     imgSrc: twitterFrontend,
     description:
-      "Feature-complete React client mirroring Twitter timelines, likes, and composer flows paired with a Node/PG backend for real-time updates.",
-    badges: ["React", "Tailwind", "Node"],
+      "Full-stack clone of Twitter: a React client mirroring timelines, likes, and composer flows, on an Express and PostgreSQL API handling auth, feed fan-out, and Prisma migrations.",
+    badges: ["React", "Tailwind", "Express", "PostgreSQL", "Prisma"],
     link: "https://github.com/alperengokbak/TwitterFrontend",
-    category: "FullStack",
-  },
-  {
-    title: "Twitter Clone API",
-    timeframe: "Express · PostgreSQL",
-    imgSrc: twitterFrontend,
-    description:
-      "Backend powering the clone: RESTful services, auth flows, and feed fan-out with Prisma migrations and deployment scripts.",
-    badges: ["Express", "PostgreSQL", "Prisma"],
-    link: "https://github.com/alperengokbak/TwitterBackend",
+    apiLink: "https://github.com/alperengokbak/TwitterBackend",
     category: "FullStack",
   },
   {

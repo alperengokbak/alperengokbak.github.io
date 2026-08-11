@@ -32,8 +32,6 @@ export default function Project() {
   return (
     <section className="section-shell" id="projects">
       <div className="section-header">
-        <p className="eyebrow">{t("sections.projectsEyebrow")}</p>
-
         <h2 className="section-title">{t("sections.projectsTitle")}</h2>
 
         <p className="section-blurb">
@@ -65,11 +63,11 @@ export default function Project() {
               aria-label={t("projects.openPreview", { title: project.title })}
             >
               <img src={project.imgSrc} alt={project.title} width="640" height="384" loading="lazy" />
-              {project.timeframe && <span className="project-card-pill">{project.timeframe}</span>}
-
             </button>
 
             <div className="project-card-body">
+              {project.timeframe && <p className="project-card-pill">{project.timeframe}</p>}
+
               <h3 className="project-card-title">{project.title}</h3>
 
               <p className="project-card-summary">{project.description}</p>
@@ -89,6 +87,12 @@ export default function Project() {
                 <a href={project.link} target="_blank" rel="noreferrer" className="project-card-action">
                   {t("projects.viewProject")}
                 </a>
+
+                {project.apiLink && (
+                  <a href={project.apiLink} target="_blank" rel="noreferrer" className="project-card-action project-card-action-secondary">
+                    {t("projects.viewApi")}
+                  </a>
+                )}
 
                 {caseStudyForProject(project.title) && (
                   <Link

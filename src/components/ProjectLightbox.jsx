@@ -139,7 +139,7 @@ const ProjectLightbox = ({ projects, index, onClose, onIndexChange }) => {
       onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"
-      aria-label={`${project.title} — full size preview`}
+      aria-label={`${project.title}, full size preview`}
       style={{ "--project-accent": accentFor(project.category) }}
     >
       {hasNavigation && (

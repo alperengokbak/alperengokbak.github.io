@@ -10,7 +10,7 @@ const filter = (name) => screen.getByRole("button", { name });
 describe("Project", () => {
   it("shows every project under the All filter", () => {
     renderProjects();
-    expect(cardTriggers()).toHaveLength(8);
+    expect(cardTriggers()).toHaveLength(7);
     expect(filter("All")).toHaveAttribute("aria-pressed", "true");
   });
 
@@ -41,10 +41,10 @@ describe("Project", () => {
     renderProjects();
 
     await user.click(filter("FullStack"));
-    expect(cardTriggers()).toHaveLength(5);
+    expect(cardTriggers()).toHaveLength(4);
 
     await user.click(filter("All"));
-    expect(cardTriggers()).toHaveLength(8);
+    expect(cardTriggers()).toHaveLength(7);
   });
 
   it("opens the lightbox from the keyboard", async () => {
@@ -62,10 +62,10 @@ describe("Project", () => {
     const user = userEvent.setup();
     renderProjects();
 
-    await user.click(screen.getByRole("button", { name: /open a larger preview of Twitter Clone API/i }));
+    await user.click(screen.getByRole("button", { name: /open a larger preview of Airline Management System/i }));
 
     const dialog = screen.getByRole("dialog");
-    expect(within(dialog).getByRole("img")).toHaveAttribute("alt", "Twitter Clone API preview");
+    expect(within(dialog).getByRole("img")).toHaveAttribute("alt", "Airline Management System preview");
   });
 
   it("closes the lightbox when the filter changes, so the index cannot outlive its list", async () => {

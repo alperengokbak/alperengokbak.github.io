@@ -35,11 +35,12 @@
   @apply absolute inset-0 bg-gradient-to-t from-[var(--scrim)] via-[rgb(0_0_0/0.1)] to-transparent;
 }
 
+/* Sits in the card body, not over the image. Overlaid on the artwork it was near-white
+   text on a 10% white fill with no scrim behind it (the media scrim fades upward from
+   the bottom), which vanished against the light UI screenshots. */
 .project-card-pill {
-  @apply absolute left-4 top-4 inline-flex items-center rounded-full border px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.3em] backdrop-blur;
-  border-color: rgb(var(--overlay-rgb) / 0.3);
-  background-color: rgb(var(--overlay-rgb) / 0.1);
-  color: var(--text-strong);
+  @apply -mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] tabular-nums;
+  color: var(--text-muted);
 }
 
 .project-card-body {
