@@ -18,6 +18,7 @@ import ConnectSection from "../components/ConnectSection.jsx";
 import Typewriter from "typewriter-effect";
 import { useScrollReveal } from "../hooks/useScrollReveal.js";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard.js";
+import { experiencePhrase } from "../lib/experience.js";
 import { CONTACT_EMAIL } from "../lib/contact.js";
 import { useTranslation } from "../i18n/useTranslation.js";
 
@@ -104,7 +105,7 @@ export default function Home() {
               </div>
 
               <p className="hero-summary">
-                DevOps Engineer and Solutions Architect with nearly three years of experience working remotely for German
+                DevOps Engineer and Solutions Architect with {experiencePhrase()} working remotely for German
                 technology companies. Specialising in cloud infrastructure, Infrastructure as Code, and enterprise architecture,
                 with a proven track record of designing and delivering complex Azure environments at enterprise scale. Microsoft
                 Certified Azure Solutions Architect Expert and Azure Administrator Associate.
