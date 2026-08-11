@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const BASE_TITLE = "Alperen Gökbak — Solution Architect & DevOps Engineer";
+const BASE_TITLE = "Alperen Gökbak | Solution Architect & DevOps Engineer";
 
 export function useDocumentMeta({ title, description }) {
   useEffect(() => {
@@ -8,7 +8,7 @@ export function useDocumentMeta({ title, description }) {
     const tag = document.querySelector('meta[name="description"]');
     const previousDescription = tag?.getAttribute("content");
 
-    if (title) document.title = `${title} — Alperen Gökbak`;
+    if (title) document.title = `${title} | Alperen Gökbak`;
     if (description && tag) tag.setAttribute("content", description);
 
     return () => {

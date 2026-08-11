@@ -2,7 +2,7 @@ export const skillAreas = [
   {
     title: "Cloud & Infrastructure",
     description:
-      "Designing and operating production cloud platforms on Azure and AWS — provisioning Kubernetes clusters, container workloads, and Linux-based infrastructure for enterprise customers with Terraform and Azure Bicep.",
+      "Designing and operating production cloud platforms on Azure and AWS: provisioning Kubernetes clusters, container workloads, and Linux-based infrastructure for enterprise customers with Terraform and Azure Bicep.",
     stack: ["Microsoft Azure", "AWS", "Azure Bicep", "Terraform (IaC)", "Kubernetes", "Docker", "Linux"],
   },
   {
@@ -14,7 +14,7 @@ export const skillAreas = [
   {
     title: "Development",
     description:
-      "Writing automation scripts, glue services, and the occasional full-stack feature — comfortable across server-side JavaScript and Python tooling.",
+      "Writing automation scripts, glue services, and the occasional full-stack feature, comfortable across server-side JavaScript and Python tooling.",
     stack: ["Python", "JavaScript", "Node.js"],
   },
   {

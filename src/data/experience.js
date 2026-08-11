@@ -13,7 +13,7 @@ export const milestones = [
       "Owning enterprise cloud architecture and driving Azure Bicep, Terraform, and Kubernetes-based delivery on Azure DevOps.",
     highlights: [
       "Maintaining architectural ownership for enterprise customers, ensuring 100% service continuity following organisational transition and contributing ~15-20% operational improvements through targeted architectural reviews.",
-      "Designing and implementing modular Azure Bicep infrastructure across multiple environments — provisioning Azure Container Registry, Key Vault, NAT Gateway with static public IP, and Azure PostgreSQL Flexible Server.",
+      "Designing and implementing modular Azure Bicep infrastructure across multiple environments, provisioning Azure Container Registry, Key Vault, NAT Gateway with static public IP, and Azure PostgreSQL Flexible Server.",
       "Building multi-stage CI/CD pipelines on Azure DevOps and managing Terraform-based IaC deployments through reusable pipeline templates and environment-specific parameter files.",
       "Designing a multi-stage Docker image build strategy for a Java 21 Spring Boot multi-module Maven application and a Helm chart structure for independent microservices deployments on a Kubernetes cluster.",
       "Coordinating inbound and outbound network traffic architecture, managing IP address whitelisting with the client to enable secure real-time price feed data stream access.",
