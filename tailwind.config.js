@@ -2,7 +2,7 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     fontFamily: {
-      display: ["'Space Grotesk'", "serif"],
+      display: ["'Space Grotesk'", "ui-sans-serif", "system-ui", "sans-serif"],
       sans: ["'IBM Plex Sans'", "system-ui", "sans-serif"],
       mono: ["'JetBrains Mono'", "monospace"],
     },

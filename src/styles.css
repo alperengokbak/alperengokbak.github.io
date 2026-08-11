@@ -42,8 +42,15 @@
   h3,
   h4,
   h5 {
-    font-family: "Space Grotesk", Georgia, serif;
+    /* Sans fallbacks: Space Grotesk is a grotesque, so a serif stand-in changed the
+       whole page's character whenever the webfont was slow or blocked. */
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
     letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   @media (prefers-reduced-motion: reduce) {
