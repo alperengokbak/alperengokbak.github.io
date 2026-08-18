@@ -17,7 +17,7 @@ export const education = [
   },
   {
     period: "08/2021 - 07/2024",
-    title: "Bachelor of Science in Software Engineering",
+    title: "BSc Software Engineering",
     location: "Yasar University · Izmir, Turkey",
     logo: yasarLogo,
     summary:
