@@ -9,7 +9,7 @@ const SkillHighlights = () => {
         <h2 className="section-title">{t("sections.skillsTitle")}</h2>
 
         <p className="section-blurb">
-          The four pillars I deliver across enterprise engagements: cloud and infrastructure design, DevOps automation, hands-on development, and professional collaboration.
+          What I do at work, grouped into four areas.
         </p>
 
       </div>

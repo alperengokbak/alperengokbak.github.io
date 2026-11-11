@@ -9,7 +9,7 @@ const Certificates = () => {
         <h2 className="section-title">{t("sections.certificatesTitle")}</h2>
 
         <p className="section-blurb">
-          External proof-points from Microsoft, The Linux Foundation, and Udemy that reinforce my day-to-day architecture, automation, and security work.
+          Microsoft Azure certifications from Fundamentals to Solutions Architect Expert, and an introductory Kubernetes course from The Linux Foundation.
         </p>
 
       </div>

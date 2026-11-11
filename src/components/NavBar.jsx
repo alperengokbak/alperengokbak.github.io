@@ -10,10 +10,10 @@ import { useTranslation } from "../i18n/useTranslation.js";
 const navItems = [
   { key: "about", href: "#about" },
   { key: "snapshot", href: "#snapshot" },
+  { key: "experience", href: "#experience" },
   { key: "skills", href: "#skills" },
   { key: "tech", href: "#tech" },
   { key: "certificates", href: "#certificates" },
-  { key: "experience", href: "#experience" },
   { key: "education", href: "#education" },
   { key: "projects", href: "#projects" },
   { key: "blogs", href: "#blogs" },
@@ -107,7 +107,7 @@ const NavBar = () => {
       <div className="nav-inner">
         <a href={hrefFor("#top")} className="nav-logo" aria-label={t("nav.scrollToTop")}>
           <Logo className="nav-logo-mark" size={36} decorative />
-          <span className="nav-name nav-name-large">Alperen Gokbak</span>
+          <span className="nav-name nav-name-large">Alperen Gökbak</span>
 
         </a>
 

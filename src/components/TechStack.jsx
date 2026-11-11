@@ -9,7 +9,7 @@ const TechStack = () => {
         <h2 className="section-title">{t("sections.techTitle")}</h2>
 
         <p className="section-blurb">
-          The day-to-day toolbelt behind my cloud, automation, and development work: Azure and AWS platforms, Terraform and Kubernetes for delivery, and Python/JavaScript for the glue.
+          The tools I work with, grouped by what I use them for.
         </p>
 
       </div>

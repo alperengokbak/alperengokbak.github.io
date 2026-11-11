@@ -2,7 +2,6 @@ import msExpertBadge from "../assets/cert-badges/ms-expert.svg";
 import msAssociateBadge from "../assets/cert-badges/ms-associate.svg";
 import msFundamentalsBadge from "../assets/cert-badges/ms-fundamentals.svg";
 import linuxFoundationBadge from "../assets/cert-badges/linuxfoundation.svg";
-import udemyBadge from "../assets/cert-badges/udemy.svg";
 
 export const certificates = [
   {
@@ -43,13 +42,5 @@ export const certificates = [
     credentialId: "BF51F0CD9A432C34",
     badge: msFundamentalsBadge,
     link: "https://learn.microsoft.com/api/credentials/share/en-us/AlperenGkbak-8544/BF51F0CD9A432C34?sharingId=B7456D1AEE0694F0",
-  },
-  {
-    title: "Becoming an Ethical Hacker: Cyber Security",
-    issuer: "Udemy",
-    issued: "2022",
-    credentialId: "UC-7d9e782d-387b-42fc-9e80-212b833985af",
-    badge: udemyBadge,
-    link: "https://www.udemy.com/certificate/UC-7d9e782d-387b-42fc-9e80-212b833985af/",
   },
 ];

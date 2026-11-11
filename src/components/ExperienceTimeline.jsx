@@ -9,7 +9,7 @@ const ExperienceTimeline = () => {
         <h2 className="section-title">{t("sections.experienceTitle")}</h2>
 
         <p className="section-blurb">
-          A career progression from Full-Stack development into DevOps, Cloud, and Solutions Architect roles, designing and delivering Azure, AWS, Terraform, and Kubernetes platforms for enterprise customers.
+          I started as a full-stack developer in 2023 and moved into cloud and DevOps work in 2024. Since then I have designed and built Azure and AWS platforms for enterprise customers.
         </p>
 
       </div>

@@ -9,7 +9,7 @@ const QuickFacts = () => {
         <h2 className="section-title">{t("sections.snapshotTitle")}</h2>
 
         <p className="section-blurb">
-          Key details that shape how I learn, collaborate, and build products as a cloud and software engineer.
+          Where I work now, what I am studying, and a little about me outside work.
         </p>
 
       </div>

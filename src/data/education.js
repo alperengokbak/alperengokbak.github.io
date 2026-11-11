@@ -8,7 +8,7 @@ export const education = [
     location: "University of Portsmouth · Portsmouth, United Kingdom",
     logo: portsmouthLogo,
     summary:
-      "Starts September 2026. A one-year taught master's in enterprise network design and management, taking the infrastructure work I do day to day and putting the theory underneath it.",
+      "A one-year taught master's in enterprise network design and management. It covers the theory behind the infrastructure work I do day to day.",
     highlights: [
       "Core modules: Enterprise Network Design and Management, ICT Configuration and Administration, Network Services and Cyber Security, Cloud Computing, and a 60-credit Masters Project.",
       "Accredited by BCS, The Chartered Institute for IT, partially meeting the educational requirement for Chartered IT Professional (CITP) status.",

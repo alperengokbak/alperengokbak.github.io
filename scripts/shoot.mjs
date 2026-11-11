@@ -16,10 +16,10 @@ const PROFILES = {
 const SECTIONS = [
   "top",
   "snapshot",
+  "experience",
   "skills",
   "tech",
   "certificates",
-  "experience",
   "education",
   "projects",
   "blogs",

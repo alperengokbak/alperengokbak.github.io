@@ -11,8 +11,8 @@ export const facts = [
   },
   {
     title: "Education",
-    detail: "BSc Software Engineering @ Yasar University (08/2021 - 07/2024)",
-    meta: "Capstone: HearingMate, an AI-powered mobile app classifying ambient sounds for hearing-impaired users.",
+    detail: "MSc @ University of Portsmouth (09/2026 - 09/2027)",
+    meta: "Computer Network Administration and Management. Before that, a BSc in Software Engineering at Yasar University (2021 - 2024).",
   },
   {
     title: "Product Experience",

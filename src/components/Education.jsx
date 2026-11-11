@@ -10,7 +10,7 @@ const Education = () => {
 
         {}
         <p className="section-blurb">
-          Where the engineering fundamentals were built, and where they go next: from a cloud-AI capstone to a master&apos;s in network architecture.
+          A BSc in Software Engineering from Yasar University and an MSc in network administration at the University of Portsmouth.
         </p>
 
       </div>

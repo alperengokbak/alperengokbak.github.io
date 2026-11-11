@@ -137,13 +137,13 @@ export default function Home() {
       <main className="site-content" id="main-content" ref={mainRef}>
         <div className="reveal"><QuickFacts /></div>
 
+        <div className="reveal"><ExperienceTimeline /></div>
+
         <div className="reveal"><SkillHighlights /></div>
 
         <div className="reveal"><TechStack /></div>
 
         <div className="reveal"><Certificates /></div>
-
-        <div className="reveal"><ExperienceTimeline /></div>
 
         <div className="reveal"><Education /></div>
 
