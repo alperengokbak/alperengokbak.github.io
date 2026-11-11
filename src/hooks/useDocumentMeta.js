@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const BASE_TITLE = "Alperen Gökbak | Solution Architect & DevOps Engineer";
+const BASE_TITLE = "Alperen Gökbak | DevOps Engineer & Solutions Architect";
 
 export function useDocumentMeta({ title, description }) {
   useEffect(() => {
