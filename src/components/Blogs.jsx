@@ -10,7 +10,7 @@ export default function Blogs() {
         <h2 className="section-title">{t("sections.blogsTitle")}</h2>
 
         <p className="section-blurb">
-          Opinionated notes on cloud automation, secure access, and container craft. Each post ships with steps you can replicate.
+          Step-by-step posts I write on Medium about Azure, containers, Kubernetes and secure remote access.
         </p>
 
       </div>
@@ -28,7 +28,15 @@ export default function Blogs() {
             {}
             <div className="blog-card-media">
               {post.image ? (
-                <img src={post.image} alt="" width="800" height="450" loading="lazy" />
+                <img
+                  src={post.image}
+                  alt=""
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                  className={post.imageBg ? "blog-card-img-contain" : undefined}
+                  style={post.imageBg ? { backgroundColor: post.imageBg } : undefined}
+                />
               ) : (
                 <div className="blog-card-media-placeholder" aria-hidden="true" />
               )}

@@ -20,6 +20,7 @@ export const generatedPosts = [
     summary: "At some point every Azure environment outgrows a single flat network. Workloads split into separate VNets, branch offices need a way in, and someone eventually asks the question this post is about.…",
     tags: ["networking","infrastructure as code","azure virtual wan"],
     image: cover0,
+    imageBg: "rgb(255 255 255)",
   },
   {
     slug: "writing-secure-and-efficient-dockerfiles-7c16f164ffff",
@@ -29,6 +30,7 @@ export const generatedPosts = [
     summary: "In this article, we will walk through the essential principles of writing secure and efficient Dockerfiles and explore practical techniques that you can immediately apply to your production…",
     tags: ["ci cd pipeline","containers","security"],
     image: cover1,
+    imageBg: "rgb(255 255 255)",
   },
   {
     slug: "how-to-provision-a-windows-365-cloud-pc-8d0db8e75560",
@@ -38,6 +40,7 @@ export const generatedPosts = [
     summary: "Windows 365 Enterprise brings the power and simplicity of a personal desktop experience to the cloud. Whether you’re enabling a hybrid workforce, streamlining IT operations, or deploying secure…",
     tags: ["windows 365","azure","windows"],
     image: cover2,
+    imageBg: null,
   },
   {
     slug: "how-i-converted-a-windows-iso-to-a-custom-image-for-windows-365-cloud-pc-w365-64",
@@ -47,6 +50,7 @@ export const generatedPosts = [
     summary: "Problem Statement When deploying Windows 365 Cloud PCs , you’re often limited to default Microsoft-provided images. But what if you need to use a custom image built from a Windows ISO file ? I…",
     tags: ["cloud","microsoft","intune for windows"],
     image: cover3,
+    imageBg: "rgb(253 253 253)",
   },
   {
     slug: "building-a-secure-wireguard-vpn-server-on-windows-for-remote-access-from-macos-7",
@@ -56,6 +60,7 @@ export const generatedPosts = [
     summary: "Introduction In an age where secure remote access is critical, traditional solutions like port forwarding for RDP often expose too many risks. After facing challenges with OpenVPN and firewall…",
     tags: ["security","wireguard","servers"],
     image: cover4,
+    imageBg: "rgb(255 255 255)",
   },
   {
     slug: "creating-multi-node-kubernetes-cluster-by-using-kubeadm-tool-53af0faf27a4",
@@ -65,6 +70,7 @@ export const generatedPosts = [
     summary: "Introduction Today, we will explore the process of setting up a multi-node Kubernetes cluster. To enhance our understanding, we will begin by addressing some fundamental questions: What is Kubernetes…",
     tags: ["kubernetes","kubeadm","kubernetes cluster"],
     image: cover5,
+    imageBg: "rgb(0 0 0)",
   },
   {
     slug: "demystifying-args-and-kwargs-in-python-81416104f625",
@@ -74,6 +80,7 @@ export const generatedPosts = [
     summary: "Introduction: Python’s flexibility and readability make it a popular choice among developers. However, newcomers might find certain syntax, like *args and **kwargs, a bit perplexing. Fear not! In…",
     tags: ["python programming","args and kwargs","code"],
     image: cover6,
+    imageBg: null,
   },
   {
     slug: "what-is-dockerize-and-dockerize-your-project-a-step-by-step-guide-899c48a34df6",
@@ -83,6 +90,7 @@ export const generatedPosts = [
     summary: "Introduction Let’s start by briefly explaining Docker, It is an open-source tool that ships your application with all the necessary functionalities as one package. You can use Docker to pack your…",
     tags: ["containerization","python","dockerize"],
     image: cover7,
+    imageBg: "rgb(255 255 255)",
   },
   {
     slug: "creating-custom-typography-themes-in-material-ui-a-step-by-step-guide-714a3e3061",
@@ -92,6 +100,7 @@ export const generatedPosts = [
     summary: "Introduction: Typography plays a vital role in web design, shaping a user’s experience and conveying the visual identity of a project. In the world of React and UI frameworks, Material-UI stands out…",
     tags: ["react","javascript","material ui"],
     image: null,
+    imageBg: null,
   },
   {
     slug: "java-collection-framework-373422343af0",
@@ -101,5 +110,6 @@ export const generatedPosts = [
     summary: "Collection Framework also known as Collection Library. But normally, we call framework. Firstly, let’s check a graph. This graph including connections of the whole Collections hierarchy, List, 1-) It…",
     tags: ["collections framework","linked list operations","java"],
     image: cover8,
+    imageBg: "rgb(17 17 17)",
   },
 ];

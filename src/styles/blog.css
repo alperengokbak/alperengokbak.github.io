@@ -27,6 +27,12 @@
   @apply h-full w-full object-cover transition duration-500 ease-out;
 }
 
+/* Flat-background artwork (logos, diagrams) is shown whole on its own edge colour, which
+   the sync script records, instead of being cropped mid-word. */
+.blog-card-media img.blog-card-img-contain {
+  @apply object-contain;
+}
+
 .blog-card:hover .blog-card-media img {
   @apply scale-105;
 }
@@ -38,8 +44,9 @@
 
 .blog-card-pill {
   @apply absolute left-4 top-4 inline-flex items-center rounded-full border px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] backdrop-blur;
-  border-color: rgb(var(--overlay-rgb) / 0.3);
-  background-color: rgb(var(--overlay-rgb) / 0.1);
+  /* A solid dark chip: on a translucent white fill the label vanished over light covers. */
+  border-color: rgb(var(--overlay-rgb) / 0.2);
+  background-color: color-mix(in srgb, var(--ground) 82%, transparent);
   color: var(--text-strong);
 }
 

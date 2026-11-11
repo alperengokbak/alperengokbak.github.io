@@ -44,6 +44,20 @@ const formatDate = (pubDate) => {
   return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 };
 
+// A cover whose four corners share one colour is artwork on a flat background (a logo, a
+// diagram). Those can be letterboxed on that colour instead of being cropped mid-word.
+// Photos return null and keep the cover crop.
+export async function flatEdgeColour(webpBuffer) {
+  const { data, info } = await sharp(webpBuffer).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const at = (x, y) => {
+    const i = (y * info.width + x) * info.channels;
+    return [data[i], data[i + 1], data[i + 2]];
+  };
+  const corners = [at(2, 2), at(info.width - 3, 2), at(2, info.height - 3), at(info.width - 3, info.height - 3)];
+  const flat = corners.every((c) => c.every((channel, k) => Math.abs(channel - corners[0][k]) <= 6));
+  return flat ? `rgb(${corners[0].join(" ")})` : null;
+}
+
 async function downloadCover(imageUrl, slug) {
   const source = imageUrl.replace(/\/max\/\d+\//, "/max/1024/");
   const response = await fetch(source);
@@ -56,7 +70,7 @@ async function downloadCover(imageUrl, slug) {
     .toBuffer();
 
   await writeFile(join(IMAGE_DIR, file), output);
-  return { file, bytes: output.byteLength };
+  return { file, bytes: output.byteLength, bg: await flatEdgeColour(output) };
 }
 
 const xml = await fetch(FEED_URL).then((r) => {
@@ -85,9 +99,10 @@ for (const block of items) {
   const imageUrl = /<img[^>]+src="([^"]+)"/.exec(decodedContent)?.[1];
   let imageFile = null;
   let imageBytes = 0;
+  let imageBg = null;
   if (imageUrl) {
     try {
-      ({ file: imageFile, bytes: imageBytes } = await downloadCover(imageUrl, slug));
+      ({ file: imageFile, bytes: imageBytes, bg: imageBg } = await downloadCover(imageUrl, slug));
     } catch (error) {
       console.warn(`  ! ${slug}: ${error.message} — post will render without a cover`);
     }
@@ -101,6 +116,7 @@ for (const block of items) {
     summary: summarise(decodedContent),
     tags: categories.slice(0, 3).map((c) => c.replace(/-/g, " ")),
     imageFile,
+    imageBg,
   });
   const weight = imageBytes ? ` (${(imageBytes / 1024).toFixed(0)} kB cover)` : "";
   console.log(`  ${posts.length}. ${posts.at(-1).title.slice(0, 58)}${weight}`);
@@ -123,6 +139,7 @@ const body = posts
     summary: ${JSON.stringify(p.summary)},
     tags: ${JSON.stringify(p.tags)},
     image: ${image},
+    imageBg: ${JSON.stringify(p.imageBg)},
   },`;
   })
   .join("\n");
