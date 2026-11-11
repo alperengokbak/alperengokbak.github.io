@@ -10,6 +10,36 @@ export const projectCategories = ["FullStack", "Cloud", "DevOps"];
 
 export const projects = [
   {
+    title: "Automated Cloud Infrastructure with Terraform & AWS",
+    timeframe: "11/2024 - 12/2024",
+    imgSrc: terraformAwsCover,
+    description:
+      "Terraform blueprints that spin up VPC, ALB, EC2, RDS, and S3 with IAM guardrails, plus GitHub Actions lint/plan gates cutting release toil in half.",
+    badges: ["Terraform", "AWS", "GitHub Actions"],
+    category: "Cloud",
+  },
+  {
+    title: "Azure DevOps Terraform Platform",
+    timeframe: "06/2025 - 08/2025",
+    imgSrc: azureDevOpsTerraformCover,
+    description:
+      "Azure DevOps pipelines provisioning VNets, subnets, AKS, and storage accounts with policy compliance, drift detection, and auto-approvals.",
+    badges: ["Azure DevOps", "Terraform", "AKS"],
+    category: "Cloud",
+  },
+  {
+    title: "Multi-node Kubernetes Cluster",
+    timeframe: "kubeadm lab",
+    imgSrc: kubernetesImg,
+    imgFit: "contain",
+    description:
+      "Three-node kubeadm lab with HA control plane, Argo CD GitOps flow, Prometheus/Grafana stack, and chaos testing scripts.",
+    badges: ["Kubernetes", "kubeadm", "Argo CD"],
+    link: "https://alperengokbak.medium.com/creating-multi-node-kubernetes-cluster-by-using-kubeadm-tool-53af0faf27a4",
+    linkLabel: "readWriteup",
+    category: "DevOps",
+  },
+  {
     title: "Booking Hotel",
     timeframe: "React · Node · Mongo",
     imgSrc: BookingHotelSs,
@@ -51,35 +81,5 @@ export const projects = [
     link: "https://github.com/alperengokbak/TwitterFrontend",
     apiLink: "https://github.com/alperengokbak/TwitterBackend",
     category: "FullStack",
-  },
-  {
-    title: "Automated Cloud Infrastructure with Terraform & AWS",
-    timeframe: "11/2024 - 12/2024",
-    imgSrc: terraformAwsCover,
-    description:
-      "Terraform blueprints that spin up VPC, ALB, EC2, RDS, and S3 with IAM guardrails, plus GitHub Actions lint/plan gates cutting release toil in half.",
-    badges: ["Terraform", "AWS", "GitHub Actions"],
-    link: "https://github.com/alperengokbak?tab=repositories",
-    category: "Cloud",
-  },
-  {
-    title: "Azure DevOps Terraform Platform",
-    timeframe: "06/2025 - 08/2025",
-    imgSrc: azureDevOpsTerraformCover,
-    description:
-      "Azure DevOps pipelines provisioning VNets, subnets, AKS, and storage accounts with policy compliance, drift detection, and auto-approvals.",
-    badges: ["Azure DevOps", "Terraform", "AKS"],
-    link: "https://dev.azure.com/alperengokbak",
-    category: "Cloud",
-  },
-  {
-    title: "Multi-node Kubernetes Cluster",
-    timeframe: "01/2025 - Present",
-    imgSrc: kubernetesImg,
-    description:
-      "Three-node kubeadm lab with HA control plane, Argo CD GitOps flow, Prometheus/Grafana stack, and chaos testing scripts.",
-    badges: ["Kubernetes", "kubeadm", "Argo CD"],
-    link: "https://github.com/alperengokbak/k8s-lab",
-    category: "DevOps",
   },
 ];

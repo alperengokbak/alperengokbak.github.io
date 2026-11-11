@@ -182,9 +182,11 @@ const ProjectLightbox = ({ projects, index, onClose, onIndexChange }) => {
                 {t("projects.watchDemo")}
               </a>
             )}
-            <a href={project.link} target="_blank" rel="noreferrer" className="project-card-action">
-              {t("projects.viewProject")}
-            </a>
+            {project.link && (
+              <a href={project.link} target="_blank" rel="noreferrer" className="project-card-action">
+                {t(`projects.${project.linkLabel ?? "viewProject"}`)}
+              </a>
+            )}
 
             {caseStudy && (
               <Link to={`/case-studies/${caseStudy.slug}`} className="project-card-action" onClick={onClose}>

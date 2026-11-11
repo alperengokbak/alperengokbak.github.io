@@ -35,7 +35,7 @@ export default function Project() {
         <h2 className="section-title">{t("sections.projectsTitle")}</h2>
 
         <p className="section-blurb">
-          Selected launches where I owned architecture, automation, or product polish. Each card links to repos, demos, or case studies.
+          Cloud and DevOps projects first, then the full-stack apps I built before I moved into infrastructure.
         </p>
 
       </div>
@@ -62,7 +62,14 @@ export default function Project() {
               onClick={() => setOpenIndex(i)}
               aria-label={t("projects.openPreview", { title: project.title })}
             >
-              <img src={project.imgSrc} alt={project.title} width="640" height="384" loading="lazy" />
+              <img
+                src={project.imgSrc}
+                alt={project.title}
+                width="640"
+                height="384"
+                loading="lazy"
+                className={project.imgFit === "contain" ? "project-card-img-contain" : undefined}
+              />
             </button>
 
             <div className="project-card-body">
@@ -84,9 +91,11 @@ export default function Project() {
                     {t("projects.watchDemo")}
                   </a>
                 )}
-                <a href={project.link} target="_blank" rel="noreferrer" className="project-card-action">
-                  {t("projects.viewProject")}
-                </a>
+                {project.link && (
+                  <a href={project.link} target="_blank" rel="noreferrer" className="project-card-action">
+                    {t(`projects.${project.linkLabel ?? "viewProject"}`)}
+                  </a>
+                )}
 
                 {project.apiLink && (
                   <a href={project.apiLink} target="_blank" rel="noreferrer" className="project-card-action project-card-action-secondary">

@@ -1,5 +1,23 @@
 .project-card-grid {
-  @apply grid w-full max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-3;
+  @apply grid w-full max-w-6xl gap-6 md:grid-cols-4 xl:grid-cols-6;
+}
+
+/* Each card spans two tracks, so a card left alone on the last row can be centred
+   rather than stranded at the left edge. */
+.project-card-grid > .project-card {
+  @apply md:col-span-2;
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .project-card-grid > .project-card:last-child:nth-child(odd) {
+    grid-column-start: 2;
+  }
+}
+
+@media (min-width: 1280px) {
+  .project-card-grid > .project-card:last-child:nth-child(3n + 1) {
+    grid-column-start: 3;
+  }
 }
 
 .project-card {
@@ -24,6 +42,12 @@
 
 .project-card-media img {
   @apply h-full w-full object-cover transition duration-500 ease-out;
+}
+
+/* Wide wordmark artwork: show it whole instead of cropping it mid-word. */
+.project-card-media img.project-card-img-contain {
+  @apply object-contain;
+  background-color: var(--ground-sunken);
 }
 
 .project-card:hover .project-card-media img {
