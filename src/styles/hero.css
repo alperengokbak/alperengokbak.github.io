@@ -23,11 +23,11 @@
 }
 
 .hero-shell {
-  @apply relative z-10 flex min-h-[100dvh] w-full items-center justify-center px-4 pb-20 pt-32;
+  @apply relative z-10 flex min-h-[100dvh] w-full items-center justify-center px-4 pb-20 pt-24 lg:pt-32;
 }
 
 .hero-inner {
-  @apply relative mx-auto grid max-w-6xl gap-10 rounded-[40px] border p-8 shadow-overlay backdrop-blur-2xl lg:grid-cols-[auto,1fr];
+  @apply relative mx-auto grid max-w-6xl gap-6 rounded-[40px] border p-6 sm:p-8 lg:gap-10 shadow-overlay backdrop-blur-2xl lg:grid-cols-[auto,1fr];
   background-color: var(--hero-card);
   border-color: rgb(var(--overlay-rgb) / 0.05);
 }
@@ -37,7 +37,7 @@
 }
 
 .hero-avatar {
-  @apply relative flex h-56 w-56 items-center justify-center overflow-hidden rounded-full border shadow-glow;
+  @apply relative flex h-28 w-28 items-center sm:h-40 sm:w-40 lg:h-56 lg:w-56 justify-center overflow-hidden rounded-full border shadow-glow;
   border-color: rgb(var(--overlay-rgb) / 0.1);
   background-color: rgb(var(--overlay-rgb) / 0.05);
 }
@@ -47,7 +47,7 @@
 }
 
 .hero-location {
-  @apply mt-4 inline-flex items-center gap-2 rounded-full border px-4 py-1 text-sm font-semibold;
+  @apply mt-1 lg:mt-4 inline-flex items-center gap-2 rounded-full border px-4 py-1 text-sm font-semibold;
   border-color: rgb(var(--overlay-rgb) / 0.1);
   background-color: rgb(var(--overlay-rgb) / 0.1);
   color: var(--text-strong);

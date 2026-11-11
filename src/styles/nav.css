@@ -213,6 +213,12 @@
   @apply flex flex-shrink-0 items-center gap-2;
 }
 
+/* Both toggles are flagged off, so this is an empty flex item. Left in the row it still
+   claims the last slot and pushes the hamburger away from the right edge. */
+.nav-actions:empty {
+  display: none;
+}
+
 .theme-toggle {
   @apply inline-flex h-9 w-9 items-center justify-center rounded-full border text-base leading-none transition duration-200;
   border-color: rgb(var(--overlay-rgb) / 0.15);

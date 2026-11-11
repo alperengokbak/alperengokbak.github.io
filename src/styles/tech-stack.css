@@ -31,8 +31,11 @@
   background-color: rgb(var(--overlay-rgb) / 0.05);
 }
 
+/* Light tile behind every mark, same treatment as the timeline logos. Several brand
+   icons (AWS, Helm, Linux) are dark artwork and disappeared on the dark chip. */
 .tech-icon-chip img {
-  @apply h-8 w-8 object-contain;
+  @apply h-9 w-9 flex-shrink-0 rounded-lg object-contain p-1;
+  background-color: rgb(var(--overlay-rgb) / 0.95);
 }
 
 .tech-icon-chip span {
