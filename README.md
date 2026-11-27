@@ -3,7 +3,7 @@
 Personal portfolio for Alperen Gökbak, DevOps Engineer and Solutions Architect. Single-page
 React app, statically built and deployed to GitHub Pages.
 
-**Live:** https://alperengokbak.github.io/
+**Live:** https://alperengokbak.com/
 
 ## Stack
 

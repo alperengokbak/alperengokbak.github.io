@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alperengokbak.github.io/sitemap.xml
+Sitemap: https://alperengokbak.com/sitemap.xml
