@@ -108,7 +108,7 @@ export default function Home() {
                 DevOps Engineer and Solutions Architect with {experiencePhrase()} working remotely for German
                 technology companies. Specialising in cloud infrastructure, Infrastructure as Code, and enterprise architecture,
                 with a proven track record of designing and delivering complex Azure environments at enterprise scale. Microsoft
-                Certified Azure Solutions Architect Expert and Azure Administrator Associate.
+                Certified Azure Solutions Architect Expert, Azure Administrator Associate and Azure Developer Associate.
               </p>
 
               <div className="hero-actions">

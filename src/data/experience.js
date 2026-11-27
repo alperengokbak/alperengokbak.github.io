@@ -25,12 +25,12 @@ export const milestones = [
     location: "ConStraight – Die CloudExperten · Germany",
     logo: constraightLogo,
     summary:
-      "Leading Terraform-driven Azure provisioning and ongoing application support to keep enterprise cloud operations secure and compliant.",
+      "Led Terraform-driven Azure provisioning and ongoing application support to keep enterprise cloud operations secure and compliant.",
     highlights: [
-      "Leading a Terraform team to automate Azure infrastructure provisioning, establishing reusable modules and standardised deployment pipelines to improve reliability and reduce manual effort.",
-      "Provisioning and managing Azure infrastructure including Virtual Machines, Storage Accounts, Azure Files, Key Vault, and Azure Data Lake, ensuring secure and compliant cloud operations.",
-      "Executing server change requests including disk operations and vertical scaling, maintaining service continuity and minimising downtime.",
-      "Providing ongoing application support, troubleshooting and resolving infrastructure-related issues to meet agreed service levels.",
+      "Led a Terraform team to automate Azure infrastructure provisioning, establishing reusable modules and standardised deployment pipelines to improve reliability and reduce manual effort.",
+      "Provisioned and managed Azure infrastructure including Virtual Machines, Storage Accounts, Azure Files, Key Vault, and Azure Data Lake, ensuring secure and compliant cloud operations.",
+      "Executed server change requests including disk operations and vertical scaling, maintaining service continuity and minimising downtime.",
+      "Provided ongoing application support, troubleshooting and resolving infrastructure-related issues to meet agreed service levels.",
     ],
   },
   {
@@ -39,7 +39,7 @@ export const milestones = [
     location: "ConStraight – Die CloudExperten · Germany",
     logo: constraightLogo,
     summary:
-      "Designing end-to-end Azure and AWS architectures and producing HLD/LLD packages for enterprise customers.",
+      "Designed end-to-end Azure and AWS architectures and produced HLD/LLD packages for enterprise customers.",
     highlights: [
       "Designed and delivered end-to-end DNS migration architecture from on-premises infrastructure to AWS, utilising EC2, NAT Gateway, BGP, and Route53 to ensure zero-downtime transition and improved scalability.",
       "Automated end-to-end infrastructure deployment for enterprise customers using Terraform and Azure DevOps, ensuring reliability, scalability, and compliance.",
@@ -53,7 +53,7 @@ export const milestones = [
     location: "ConStraight – Die CloudExperten · Germany",
     logo: constraightLogo,
     summary:
-      "Delivering Microsoft modern workplace and identity services for enterprise end users.",
+      "Delivered Microsoft modern workplace and identity services for enterprise end users.",
     highlights: [
       "Delivered Microsoft Intune, Windows 365 Cloud PC, Azure Active Directory, and Entra ID services for enterprise end users, managing device enrolment, identity management, and conditional access policies.",
     ],

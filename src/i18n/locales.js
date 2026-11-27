@@ -39,7 +39,7 @@ export const translations = {
       skillsTitle: "Skills",
       techTitle: "Tech Stack",
       certificatesTitle: "Certificates",
-      experienceTitle: "Work Experiences",
+      experienceTitle: "Work Experience",
       educationTitle: "Education",
       projectsTitle: "Projects",
       blogsTitle: "Blogs",
