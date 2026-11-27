@@ -18,6 +18,11 @@
   .project-card-grid > .project-card:last-child:nth-child(3n + 1) {
     grid-column-start: 3;
   }
+
+  /* Two cards on the last row: start the first at track 2 so the pair sits centred. */
+  .project-card-grid > .project-card:nth-last-child(2):nth-child(3n + 1) {
+    grid-column-start: 2;
+  }
 }
 
 .project-card {

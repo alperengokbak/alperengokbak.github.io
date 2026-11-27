@@ -35,7 +35,7 @@ export default function Project() {
         <h2 className="section-title">{t("sections.projectsTitle")}</h2>
 
         <p className="section-blurb">
-          Cloud and DevOps projects first, then the full-stack apps I built before I moved into infrastructure.
+          Notchpad, a macOS app I build in my own time, then my cloud and DevOps projects and the full-stack apps I built before I moved into infrastructure.
         </p>
 
       </div>

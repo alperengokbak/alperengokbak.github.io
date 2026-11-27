@@ -10,7 +10,7 @@ const filter = (name) => screen.getByRole("button", { name });
 describe("Project", () => {
   it("shows every project under the All filter", () => {
     renderProjects();
-    expect(cardTriggers()).toHaveLength(7);
+    expect(cardTriggers()).toHaveLength(8);
     expect(filter("All")).toHaveAttribute("aria-pressed", "true");
   });
 
@@ -43,8 +43,12 @@ describe("Project", () => {
     await user.click(filter("FullStack"));
     expect(cardTriggers()).toHaveLength(4);
 
+    await user.click(filter("Apps"));
+    expect(cardTriggers()).toHaveLength(1);
+    expect(screen.getByText("Notchpad")).toBeInTheDocument();
+
     await user.click(filter("All"));
-    expect(cardTriggers()).toHaveLength(7);
+    expect(cardTriggers()).toHaveLength(8);
   });
 
   it("opens the lightbox from the keyboard", async () => {

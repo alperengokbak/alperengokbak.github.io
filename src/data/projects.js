@@ -3,12 +3,24 @@ import PrescriptionManagement from "../assets/PrescriptionManagement.webp";
 import SwaggerUi from "../assets/Swagger_ui.webp";
 import twitterFrontend from "../assets/twitter_frontend.webp";
 import kubernetesImg from "../assets/kubernetes.webp";
+import notchpadImg from "../assets/notchpad.webp";
 import terraformAwsCover from "../assets/project-covers/terraform-aws.svg";
 import azureDevOpsTerraformCover from "../assets/project-covers/azure-devops-terraform.svg";
 
-export const projectCategories = ["FullStack", "Cloud", "DevOps"];
+export const projectCategories = ["FullStack", "Cloud", "DevOps", "Apps"];
 
 export const projects = [
+  {
+    title: "Notchpad",
+    timeframe: "Swift · macOS",
+    imgSrc: notchpadImg,
+    imgFit: "contain",
+    description:
+      "A macOS app that turns the MacBook notch into a small panel with the song that is playing, a shelf for files, your reminders, your next event and a focus timer.",
+    badges: ["Swift", "macOS", "Homebrew"],
+    link: "https://github.com/alperengokbak/notchpad",
+    category: "Apps",
+  },
   {
     title: "Automated Cloud Infrastructure with Terraform & AWS",
     timeframe: "11/2024 - 12/2024",
