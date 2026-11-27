@@ -17,7 +17,7 @@ export const facts = [
   {
     title: "Product Experience",
     detail: "Node.js + React across web & mobile",
-    meta: "Hands-on delivery during my Univenn internship and personal launches.",
+    meta: "Hands-on work as a full-stack developer at Univenn and on my own projects.",
   },
   {
     title: "Languages",
