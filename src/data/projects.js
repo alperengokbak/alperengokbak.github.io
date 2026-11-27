@@ -45,8 +45,8 @@ export const projects = [
     imgSrc: kubernetesImg,
     imgFit: "contain",
     description:
-      "Three-node kubeadm lab with HA control plane, Argo CD GitOps flow, Prometheus/Grafana stack, and chaos testing scripts.",
-    badges: ["Kubernetes", "kubeadm", "Argo CD"],
+      "A Kubernetes cluster I built from scratch with kubeadm on Ubuntu VMs in Multipass, with a control-plane node, a worker node, containerd as the runtime and Flannel for pod networking.",
+    badges: ["Kubernetes", "kubeadm", "containerd"],
     link: "https://alperengokbak.medium.com/creating-multi-node-kubernetes-cluster-by-using-kubeadm-tool-53af0faf27a4",
     linkLabel: "readWriteup",
     category: "DevOps",
