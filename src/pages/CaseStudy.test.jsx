@@ -3,7 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { render } from "../test/utils.jsx";
 import CaseStudy from "./CaseStudy.jsx";
-import { caseStudies } from "../data/caseStudies.js";
+import { draftCaseStudies } from "../data/caseStudies.drafts.js";
 
 vi.mock("../data/caseStudies.js", async (importOriginal) => {
   const actual = await importOriginal();
@@ -75,27 +75,26 @@ describe("CaseStudy route", () => {
 });
 
 describe("caseStudies scaffold", () => {
-  it("ships every study as a draft until its content is written", async () => {
-    const actual = await vi.importActual("../data/caseStudies.js");
-    for (const study of actual.caseStudies) {
-      const serialised = JSON.stringify(study);
-      if (serialised.includes("TODO")) {
-        expect(study.status, `${study.slug} still contains TODOs and must stay a draft`).toBe("draft");
-      }
+  it("ships only published studies with no TODOs left in them", async () => {
+    const { caseStudies } = await vi.importActual("../data/caseStudies.js");
+    for (const study of caseStudies) {
+      expect(study.status, `${study.slug} belongs in caseStudies.drafts.js`).toBe("published");
+      expect(JSON.stringify(study), `${study.slug} still contains TODOs`).not.toContain("TODO");
     }
   });
 
   it("links each study to a project that actually exists", async () => {
-    const actual = await vi.importActual("../data/caseStudies.js");
+    const { caseStudies } = await vi.importActual("../data/caseStudies.js");
     const { projects } = await vi.importActual("../data/projects.js");
     const titles = projects.map((p) => p.title);
-    for (const study of actual.caseStudies) {
+    for (const study of [...caseStudies, ...draftCaseStudies]) {
       expect(titles, `${study.slug} points at a missing project`).toContain(study.projectTitle);
     }
   });
 
-  it("keeps slugs unique", () => {
-    const slugs = caseStudies.map((s) => s.slug);
+  it("keeps slugs unique", async () => {
+    const { caseStudies } = await vi.importActual("../data/caseStudies.js");
+    const slugs = [...caseStudies, ...draftCaseStudies].map((s) => s.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 });

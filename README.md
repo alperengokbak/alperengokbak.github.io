@@ -52,7 +52,7 @@ src/
   data/                    ALL site content lives here, not in components
   i18n/                    locale files, provider, useTranslation
   hooks/
-    useScrollReveal.js     IntersectionObserver-driven scroll animation
+    useScrollReveal.js     Scroll and pointer motion for the home page
     useCopyToClipboard.js  clipboard write with an execCommand fallback
     useTheme.js            light/dark with OS-preference following
     useDocumentMeta.js     per-route <title> and description
@@ -66,6 +66,7 @@ src/
 scripts/
   fetch-fonts.mjs          regenerates the self-hosted fonts and fonts.css
   sync-blogs.mjs           regenerates the blog list from the Medium RSS feed
+  security-audit.mjs       read-only security check of the repo, live site, DNS and GitHub
 ```
 
 **Editing content.** Everything the site says lives in `src/data/`. Components render it;
@@ -117,11 +118,10 @@ locale on a single URL.
 
 `src/data/caseStudies.js` holds long-form project write-ups at `/case-studies/<slug>`.
 
-Both entries currently ship as **scaffolds** — every field is a `TODO`. A study with
-`status: "draft"` is not linked from the projects grid and renders the 404 page if
-visited directly, so placeholder text can never reach a visitor. Fill in the content and
-set `status: "published"` to go live. A test enforces that anything still containing
-`TODO` stays a draft.
+It is empty for now. The two unfinished studies live in `src/data/caseStudies.drafts.js`,
+which no app code imports, so their `TODO` text stays out of the public bundle. To publish
+one, fill it in, move it to `caseStudies.js` and set `status: "published"`. Tests fail if
+anything in `caseStudies.js` is still a draft or contains `TODO`.
 
 Deep links work on GitHub Pages because the build copies `dist/index.html` to
 `dist/404.html`, which Pages serves for unknown paths.
@@ -170,6 +170,16 @@ external asset origins allowed.
 | `assets/hero/` | Hero background at 800/1200/1600w | — |
 
 To refresh the fonts: `node scripts/fetch-fonts.mjs`.
+
+## Security check
+
+```bash
+npm run audit:security             # everything
+npm run audit:security -- --local  # repo only: no live site, DNS or GitHub checks
+```
+
+Read-only. It exits with an error only on a `FAIL`; a `WARN` is hardening worth doing.
+The GitHub checks need the `gh` CLI to be logged in and are skipped otherwise.
 
 ## Known issues
 

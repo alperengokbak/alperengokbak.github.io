@@ -11,6 +11,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "preview": "vite preview",
+    "audit:security": "node scripts/security-audit.mjs",
     "build:css": "tailwindcss build src/styles.css -o dist/styles.css"
   },
   "dependencies": {
