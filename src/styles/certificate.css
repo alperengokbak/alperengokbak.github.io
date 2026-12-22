@@ -1,11 +1,9 @@
 .certificate-grid {
-  @apply grid w-full max-w-5xl gap-6 md:grid-cols-2;
+  @apply grid w-full max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-3;
 }
 
 .certificate-card {
-  @apply flex h-full flex-col justify-between gap-4 rounded-3xl border p-6 text-left shadow-lg transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/60;
-  border-color: rgb(var(--overlay-rgb) / 0.1);
-  background-color: rgb(var(--overlay-rgb) / 0.05);
+  @apply flex h-full flex-col justify-between gap-4 rounded-3xl p-6 text-left;
 }
 
 .certificate-title {
@@ -38,9 +36,4 @@
 
 .certificate-badge {
   @apply h-16 w-auto flex-shrink-0 object-contain;
-}
-
-/* Grid above is max-w-5xl; keep the header on the same edge. */
-#certificates {
-  --section-width: 64rem;
 }

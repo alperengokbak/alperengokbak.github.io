@@ -1,45 +1,26 @@
 .timeline {
-  @apply relative w-full max-w-5xl;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 20px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, rgb(var(--overlay-rgb) / 0), rgb(var(--accent-rgb) / 0.8));
+  @apply relative w-full max-w-6xl;
 }
 
 .timeline-item {
-  @apply relative pb-12 pl-16;
+  @apply relative pb-6;
 }
 
-.timeline-node {
-  @apply absolute left-[9px] top-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-accent shadow-glow;
-  background-color: var(--ground);
-}
-
-.timeline-node::after {
-  content: "";
-  @apply block h-2 w-2 rounded-full;
-  background-color: var(--accent);
+.timeline-period {
+  @apply text-sm font-semibold tabular-nums tracking-wide text-accent-soft/90;
 }
 
 .timeline-body {
-  @apply rounded-2xl border p-6 text-left shadow-xl;
-  border-color: rgb(var(--overlay-rgb) / 0.1);
-  background-color: rgb(var(--overlay-rgb) / 0.05);
+  @apply rounded-3xl p-6 text-left;
 }
 
 .timeline-title {
-  @apply text-2xl font-semibold;
+  @apply text-xl font-semibold;
   color: var(--text-strong);
 }
 
 .timeline-meta {
-  @apply mt-2 text-sm uppercase tracking-[0.2em];
+  @apply mt-1 text-sm uppercase tracking-[0.1em];
   color: var(--text-muted);
 }
 
@@ -61,19 +42,85 @@
   color: var(--text-secondary);
 }
 
-@media (max-width: 767px) {
-  .timeline::before,
-  .timeline-node {
+/* From tablet up, the logos leave the cards and sit on a dashed line down the side. */
+@media (min-width: 768px) {
+  .timeline-item {
+    padding: 0 0 1.75rem 7rem;
+  }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 1.75rem;
+    bottom: -1.75rem;
+    left: 2.5rem;
+    border-left: 2px dashed rgb(var(--overlay-rgb) / 0.22);
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-item:last-child::before {
     display: none;
   }
 
-  .timeline-item {
-    @apply pb-6 pl-0;
+  /* The ring in the page colour leaves a gap in the line around each logo. */
+  .timeline-logo {
+    position: absolute;
+    top: 1.25rem;
+    left: 0;
+    width: 5.125rem;
+    height: 3.625rem;
+    border: 1px solid rgb(var(--overlay-rgb) / 0.14);
+    box-shadow: 0 0 0 8px var(--ground);
   }
 }
 
-/* Both timelines are max-w-5xl; keep their headers on the same edge. */
-#experience,
-#education {
-  --section-width: 64rem;
+/* As the page scrolls, a solid line draws over the dashed one and the entry being read
+   stays bright while the others step back. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .timeline-item::after {
+    content: "";
+    position: absolute;
+    top: 1.75rem;
+    bottom: -1.75rem;
+    left: 2.5rem;
+    width: 2px;
+    background: linear-gradient(180deg, var(--text-primary), color-mix(in srgb, var(--text-primary) 35%, transparent));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1.3s var(--ease-out);
+  }
+
+  .timeline-item.is-reached::after {
+    transform: none;
+  }
+
+  .timeline-item:last-child::after {
+    display: none;
+  }
+
+  .timeline-logo {
+    z-index: 1;
+    transition: transform 0.6s var(--ease-out), filter 0.5s;
+  }
+
+  .timeline-item.is-current .timeline-logo {
+    transform: scale(1.07);
+  }
+
+  .has-current .timeline-item:not(.is-current) .timeline-logo {
+    filter: grayscale(1) brightness(0.6);
+  }
+
+  .timeline-body > :not(.timeline-header),
+  .timeline-header > :not(.timeline-logo) {
+    transition: opacity 0.5s;
+  }
+
+  .has-current .timeline-item:not(.is-current) .timeline-body:not(:hover) > :not(.timeline-header),
+  .has-current .timeline-item:not(.is-current) .timeline-body:not(:hover) > .timeline-header > :not(.timeline-logo) {
+    opacity: 0.8;
+  }
 }

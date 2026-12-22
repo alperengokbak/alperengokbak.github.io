@@ -1,18 +1,14 @@
 import { facts } from "../data/quickFacts.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import SectionHeader from "./SectionHeader.jsx";
 
 const QuickFacts = () => {
   const { t } = useTranslation();
   return (
     <section className="section-shell" id="snapshot">
-      <div className="section-header">
-        <h2 className="section-title">{t("sections.snapshotTitle")}</h2>
-
-        <p className="section-blurb">
-          Where I work now, what I am studying, and a little about me outside work.
-        </p>
-
-      </div>
+      <SectionHeader title={t("sections.snapshotTitle")}>
+        Where I work now, what I am studying, and a little about me outside work.
+      </SectionHeader>
 
       <div className="quick-facts-grid">
         {facts.map((fact) => (

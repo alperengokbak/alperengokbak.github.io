@@ -1,18 +1,14 @@
 import { stackSections } from "../data/techStack.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import SectionHeader from "./SectionHeader.jsx";
 
 const TechStack = () => {
   const { t } = useTranslation();
   return (
     <section className="section-shell" id="tech">
-      <div className="section-header">
-        <h2 className="section-title">{t("sections.techTitle")}</h2>
-
-        <p className="section-blurb">
-          The tools I work with, grouped by what I use them for.
-        </p>
-
-      </div>
+      <SectionHeader title={t("sections.techTitle")}>
+        The tools I work with, grouped by what I use them for.
+      </SectionHeader>
 
       <div className="tech-stack-grid">
         {stackSections.map((section) => (

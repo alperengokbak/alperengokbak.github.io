@@ -1,23 +1,18 @@
 import { milestones } from "../data/experience.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import SectionHeader from "./SectionHeader.jsx";
 
 const ExperienceTimeline = () => {
   const { t } = useTranslation();
   return (
     <section className="section-shell" id="experience">
-      <div className="section-header">
-        <h2 className="section-title">{t("sections.experienceTitle")}</h2>
-
-        <p className="section-blurb">
-          I started as a full-stack developer in 2023 and moved into cloud and DevOps work in 2024. Since then I have designed and built Azure and AWS platforms for enterprise customers.
-        </p>
-
-      </div>
+      <SectionHeader title={t("sections.experienceTitle")}>
+        I started as a full-stack developer in 2023 and moved into cloud and DevOps work in 2024. Since then I have designed and built Azure and AWS platforms for enterprise customers.
+      </SectionHeader>
 
       <div className="timeline">
         {milestones.map((item) => (
           <article key={item.title} className="timeline-item">
-            <div className="timeline-node" aria-hidden="true" />
             <div className="timeline-body">
               <div className="timeline-header">
                 {item.logo ? (
@@ -31,7 +26,7 @@ const ExperienceTimeline = () => {
                   />
                 ) : null}
                 <div className="flex flex-col gap-1 text-left">
-                  <div className="text-sm font-semibold text-accent-soft/90 tracking-[0.3em] uppercase tabular-nums">{item.period}</div>
+                  <div className="timeline-period">{item.period}</div>
 
                   <h3 className="timeline-title">{item.title}</h3>
 

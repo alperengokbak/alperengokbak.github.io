@@ -1,5 +1,5 @@
 .connect-section {
-  @apply mx-auto flex w-full max-w-[620px] flex-col gap-6;
+  @apply mx-auto grid w-full max-w-6xl gap-8 rounded-[32px] p-5 sm:p-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-12 lg:p-10;
 }
 
 .contact-form {
@@ -25,8 +25,9 @@
 }
 
 .contact-field {
-  @apply w-full rounded-2xl border bg-transparent px-4 py-3 outline-none transition;
+  @apply w-full rounded-2xl border px-4 py-3 outline-none transition;
   border-color: rgb(var(--overlay-rgb) / 0.2);
+  background-color: color-mix(in srgb, var(--ground-sunken) 55%, transparent);
   color: var(--text-strong);
 }
 
@@ -109,7 +110,7 @@
 }
 
 .contact-info {
-  @apply grid gap-x-6 gap-y-5 border-t pt-5 sm:grid-cols-2;
+  @apply grid content-start gap-x-6 gap-y-6 border-t pt-6 sm:grid-cols-2 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0;
   border-color: rgb(var(--overlay-rgb) / 0.12);
 }
 
@@ -135,10 +136,4 @@
 .contact-chip p {
   @apply text-[15px];
   color: var(--text-secondary);
-}
-
-/* The contact form is a narrow centred column, so the section header matches its width
-   rather than the page-wide default. */
-#contact {
-  --section-width: 620px;
 }

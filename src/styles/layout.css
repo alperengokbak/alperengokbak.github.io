@@ -6,6 +6,8 @@
 
 .site-content {
   @apply relative z-10 flex flex-col gap-0;
+  /* Section glows run past the edges. `clip`, not `hidden`, so no scroll container. */
+  overflow: clip;
   background-color: var(--ground);
 }
 

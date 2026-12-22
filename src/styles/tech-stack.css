@@ -3,9 +3,7 @@
 }
 
 .tech-stack-card {
-  @apply rounded-3xl border p-6 text-left shadow-lg;
-  border-color: rgb(var(--overlay-rgb) / 0.1);
-  background-color: rgb(var(--overlay-rgb) / 0.05);
+  @apply rounded-3xl p-6 text-left;
 }
 
 .tech-stack-title {

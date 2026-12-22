@@ -135,23 +135,23 @@ export default function Home() {
       </section>
 
       <main className="site-content" id="main-content" ref={mainRef}>
-        <div className="reveal"><QuickFacts /></div>
+        <div className="section-slot"><QuickFacts /></div>
 
-        <div className="reveal"><ExperienceTimeline /></div>
+        <div className="section-slot"><ExperienceTimeline /></div>
 
-        <div className="reveal"><SkillHighlights /></div>
+        <div className="section-slot"><SkillHighlights /></div>
 
-        <div className="reveal"><TechStack /></div>
+        <div className="section-slot"><TechStack /></div>
 
-        <div className="reveal"><Certificates /></div>
+        <div className="section-slot"><Certificates /></div>
 
-        <div className="reveal"><Education /></div>
+        <div className="section-slot"><Education /></div>
 
-        <div className="reveal"><Project /></div>
+        <div className="section-slot"><Project /></div>
 
-        <div className="reveal"><Blogs /></div>
+        <div className="section-slot"><Blogs /></div>
 
-        <div className="reveal"><ConnectSection /></div>
+        <div className="section-slot"><ConnectSection /></div>
 
       </main>
 

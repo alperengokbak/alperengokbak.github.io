@@ -28,7 +28,7 @@ for (const [profileName, profile] of Object.entries(PROFILES)) {
     });
 
     await page.goto(URL + route, { waitUntil: "networkidle" });
-    await page.addStyleTag({ content: `.reveal{opacity:1!important;transform:none!important}` });
+    await page.addStyleTag({ content: `.reveal,.section-title,.section-word{opacity:1!important;translate:none!important}` });
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 500) {
         window.scrollTo(0, y);

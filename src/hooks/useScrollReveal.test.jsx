@@ -1,75 +1,106 @@
-import { render, act } from "../test/utils.jsx";
+import { render, act, fireEvent } from "../test/utils.jsx";
 import { describe, expect, it } from "vitest";
 import { useScrollReveal } from "./useScrollReveal.js";
 import { MockIntersectionObserver } from "../test/setup.js";
 
-function Revealer({ count = 3 }) {
+function Page() {
   const ref = useScrollReveal();
   return (
     <main ref={ref}>
-      {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="reveal" data-testid={`reveal-${i}`} />
-      ))}
+      <div className="section-header" data-testid="header" />
+      <div className="skill-card" data-testid="card">
+        <p data-testid="card-text">Azure</p>
+      </div>
+      <div data-testid="timeline">
+        <div className="timeline-item" data-testid="item-0" />
+        <div className="timeline-item" data-testid="item-1" />
+      </div>
     </main>
   );
 }
 
-const latestObserver = () => MockIntersectionObserver.instances.at(-1);
+const observers = () => {
+  const [revealer, drawer, reader] = MockIntersectionObserver.instances.slice(-3);
+  return { revealer, drawer, reader };
+};
 
 describe("useScrollReveal", () => {
-  it("observes every .reveal child", () => {
-    const { getByTestId } = render(<Revealer count={3} />);
+  it("hides and observes headers, cards and timeline entries", () => {
+    const { getByTestId } = render(<Page />);
 
-    const observer = latestObserver();
-
-    expect(observer.observed.size).toBe(3);
-    expect(observer.observed.has(getByTestId("reveal-0"))).toBe(true);
-    expect(observer.observed.has(getByTestId("reveal-2"))).toBe(true);
+    expect(observers().revealer.observed.size).toBe(4);
+    expect(getByTestId("header")).toHaveClass("reveal");
+    expect(getByTestId("card")).not.toHaveClass("visible");
   });
 
-  it("adds the visible class only to entries that are intersecting", () => {
-    const { getByTestId } = render(<Revealer count={2} />);
+  it("reveals only what is on screen, and only once", () => {
+    const { getByTestId } = render(<Page />);
+    const { revealer } = observers();
+    const card = getByTestId("card");
 
-    const observer = latestObserver();
+    act(() =>
+      revealer.trigger([
+        { target: card, isIntersecting: true },
+        { target: getByTestId("header"), isIntersecting: false },
+      ])
+    );
 
-    act(() => {
-      observer.trigger([
-        { target: getByTestId("reveal-0"), isIntersecting: true },
-        { target: getByTestId("reveal-1"), isIntersecting: false },
-      ]);
-    });
-
-    expect(getByTestId("reveal-0")).toHaveClass("visible");
-    expect(getByTestId("reveal-1")).not.toHaveClass("visible");
+    expect(card).toHaveClass("visible");
+    expect(revealer.observed.has(card)).toBe(false);
+    expect(getByTestId("header")).not.toHaveClass("visible");
   });
 
-  it("unobserves a target after revealing it so it only animates once", () => {
-    const { getByTestId } = render(<Revealer count={1} />);
+  it("uses a zero threshold so cards taller than the viewport still reveal", () => {
+    render(<Page />);
 
-    const observer = latestObserver();
-    const target = getByTestId("reveal-0");
-
-    act(() => {
-      observer.trigger([{ target, isIntersecting: true }]);
-    });
-
-    expect(observer.observed.has(target)).toBe(false);
+    expect(observers().revealer.options.threshold).toBe(0);
   });
 
-  it("uses a zero threshold so sections taller than the viewport still reveal", () => {
-    render(<Revealer count={1} />);
+  it("draws the timeline line once an entry is reached", () => {
+    const { getByTestId } = render(<Page />);
+    const { drawer } = observers();
+    const item = getByTestId("item-0");
 
-    expect(latestObserver().options.threshold).toBe(0);
-    expect(latestObserver().options.rootMargin).toBe("0px 0px -10% 0px");
+    act(() => drawer.trigger([{ target: item, isIntersecting: true }]));
+
+    expect(item).toHaveClass("is-reached");
+    expect(drawer.observed.has(item)).toBe(false);
   });
 
-  it("disconnects on unmount", () => {
-    const { unmount } = render(<Revealer count={2} />);
+  it("marks the entry being read, and clears the list when none is", () => {
+    const { getByTestId } = render(<Page />);
+    const { reader } = observers();
+    const [first, second, list] = ["item-0", "item-1", "timeline"].map((id) => getByTestId(id));
 
-    const observer = latestObserver();
+    act(() => reader.trigger([{ target: first, isIntersecting: true }]));
+    act(() =>
+      reader.trigger([
+        { target: first, isIntersecting: false },
+        { target: second, isIntersecting: true },
+      ])
+    );
+    expect(first).not.toHaveClass("is-current");
+    expect(second).toHaveClass("is-current");
+    expect(list).toHaveClass("has-current");
+
+    act(() => reader.trigger([{ target: second, isIntersecting: false }]));
+    expect(list).not.toHaveClass("has-current");
+  });
+
+  it("tells a card where the pointer is", () => {
+    const { getByTestId } = render(<Page />);
+
+    fireEvent.pointerMove(getByTestId("card-text"));
+
+    expect(getByTestId("card").style.getPropertyValue("--pointer-x")).toMatch(/px$/);
+  });
+
+  it("disconnects every observer on unmount", () => {
+    const { unmount } = render(<Page />);
+    const all = Object.values(observers());
 
     unmount();
 
-    expect(observer.disconnected).toBe(true);
+    expect(all.every((observer) => observer.disconnected)).toBe(true);
   });
 });

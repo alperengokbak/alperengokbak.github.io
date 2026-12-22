@@ -1,31 +1,25 @@
 import { education } from "../data/education.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import SectionHeader from "./SectionHeader.jsx";
 
 const Education = () => {
   const { t } = useTranslation();
   return (
     <section className="section-shell" id="education">
-      <div className="section-header">
-        <h2 className="section-title">{t("sections.educationTitle")}</h2>
-
-        {}
-        <p className="section-blurb">
-          A BSc in Software Engineering from Yasar University and an MSc in network administration at the University of Portsmouth.
-        </p>
-
-      </div>
+      <SectionHeader title={t("sections.educationTitle")}>
+        A BSc in Software Engineering from Yasar University and an MSc in network administration at the University of Portsmouth.
+      </SectionHeader>
 
       <div className="timeline">
         {education.map((item) => (
           <article key={item.title} className="timeline-item">
-            <div className="timeline-node" aria-hidden="true" />
             <div className="timeline-body">
               <div className="timeline-header">
                 {item.logo ? (
                   <img className="timeline-logo" src={item.logo} alt={`${item.location} logo`} width="56" height="56" loading="lazy" />
                 ) : null}
                 <div className="flex flex-col gap-1 text-left">
-                  <div className="text-sm font-semibold text-accent-soft/90 tracking-[0.3em] uppercase tabular-nums">{item.period}</div>
+                  <div className="timeline-period">{item.period}</div>
 
                   <h3 className="timeline-title">{item.title}</h3>
 

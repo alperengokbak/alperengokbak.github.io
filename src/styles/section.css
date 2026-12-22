@@ -1,5 +1,5 @@
 .section-shell {
-  @apply relative z-10 flex flex-col items-center gap-8 px-4 py-16;
+  @apply relative z-10 flex flex-col items-center gap-8 px-4 py-16 lg:py-28;
 
   /* How wide this section's content is. The header matches it so the two share a left
      edge. Sections whose content is narrower override this in their own stylesheet;
@@ -10,7 +10,7 @@
 /* Left-aligned and width-matched to the content below, so a section header shares an
    edge with it instead of sitting on a second, competing axis. */
 .section-header {
-  @apply flex w-full flex-col gap-3 text-left;
+  @apply w-full pb-2 text-left;
   max-width: var(--section-width);
 }
 
@@ -19,13 +19,85 @@
 }
 
 .section-title {
-  @apply text-4xl font-bold md:text-5xl;
+  @apply text-[1.625rem] font-bold leading-tight lg:text-[2.125rem];
+  letter-spacing: -0.025em;
   color: var(--text-strong);
 }
 
-/* ~70 characters at this size. Narrower than this and the line ends far short of the
-   grid below, which reads as truncated rather than as a deliberate measure. */
+/* Body font and a much smaller size, so the title is clearly the headline. */
 .section-blurb {
-  @apply max-w-[70ch] text-lg md:text-xl;
-  color: var(--text-secondary);
+  @apply mt-2.5 max-w-[65ch] text-base leading-relaxed lg:text-lg lg:leading-relaxed;
+  color: var(--text-muted);
+}
+
+/* Soft light behind each section, alternating warm left and cool right. */
+.section-shell::before {
+  content: "";
+  @apply pointer-events-none absolute;
+  z-index: -1;
+  top: -60px;
+  left: -260px;
+  width: 900px;
+  height: 700px;
+  background: radial-gradient(closest-side, var(--glow-warm), transparent);
+}
+
+.section-slot:nth-child(even) .section-shell::before {
+  left: auto;
+  right: -260px;
+  background: radial-gradient(closest-side, var(--glow-cool), transparent);
+}
+
+/* Registered so the light can fade: an unregistered property would switch on at once. */
+@property --pointer-light {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* One surface for every card. The edge is a gradient, painted under a transparent border.
+   The two radial layers are the light that follows the pointer (see useScrollReveal). */
+.quick-fact-card,
+.skill-card,
+.tech-stack-card,
+.certificate-card,
+.timeline-body,
+.project-card,
+.blog-card,
+.connect-section {
+  --pointer: circle at var(--pointer-x, 50%) var(--pointer-y, 0%);
+  border: 1px solid transparent;
+  background: radial-gradient(420px var(--pointer), rgb(var(--accent-soft-rgb) / calc(var(--pointer-light) * 0.08)), transparent 65%) padding-box,
+    var(--card-fill) padding-box,
+    radial-gradient(
+      340px var(--pointer),
+      rgb(var(--accent-soft-rgb) / calc(var(--pointer-light) * 0.95)),
+      rgb(var(--accent-rgb) / calc(var(--pointer-light) * 0.45)) 35%,
+      transparent 70%
+    ) border-box,
+    var(--card-edge) border-box;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.35s var(--ease-out), --pointer-light 0.35s;
+}
+
+@media (hover: hover) {
+  .quick-fact-card:hover,
+  .skill-card:hover,
+  .tech-stack-card:hover,
+  .certificate-card:hover,
+  .timeline-body:hover,
+  .project-card:hover,
+  .blog-card:hover,
+  .connect-section:hover {
+    --pointer-light: 1;
+  }
+
+  .quick-fact-card:hover,
+  .skill-card:hover,
+  .tech-stack-card:hover,
+  .certificate-card:hover,
+  .project-card:hover,
+  .blog-card:hover {
+    transform: translateY(-3px);
+  }
 }

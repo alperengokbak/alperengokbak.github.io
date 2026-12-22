@@ -1,19 +1,15 @@
 import { posts } from "../data/blogs.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import SectionHeader from "./SectionHeader.jsx";
 
 export default function Blogs() {
   const { t } = useTranslation();
 
   return (
     <section className="section-shell" id="blogs">
-      <div className="section-header">
-        <h2 className="section-title">{t("sections.blogsTitle")}</h2>
-
-        <p className="section-blurb">
-          Step-by-step posts I write on Medium about Azure, containers, Kubernetes and secure remote access.
-        </p>
-
-      </div>
+      <SectionHeader title={t("sections.blogsTitle")}>
+        Step-by-step posts I write on Medium about Azure, containers, Kubernetes and secure remote access.
+      </SectionHeader>
 
       <div className="blog-card-grid">
         {posts.map((post) => (

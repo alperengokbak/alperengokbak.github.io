@@ -36,7 +36,7 @@ await page.goto(URL, { waitUntil: "networkidle" });
 
 await page.addStyleTag({
   content: `
-    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .reveal, .section-title, .section-word { opacity: 1 !important; translate: none !important; transition: none !important; }
     .hero-role-cursor { visibility: hidden !important; }
   `,
 });

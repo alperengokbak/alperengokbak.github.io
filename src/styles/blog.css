@@ -3,47 +3,31 @@
 }
 
 .blog-card {
-  @apply relative flex h-full flex-col overflow-hidden rounded-[32px] border bg-gradient-to-b from-[rgb(var(--overlay-rgb)/0.05)] to-[rgb(var(--overlay-rgb)/0)] text-left shadow-xl transition duration-300 ease-out;
-  border-color: rgb(var(--overlay-rgb) / 0.1);
-  box-shadow: var(--card-shadow);
-}
-
-.blog-card:hover {
-  transform: translateY(-6px);
-  border-color: color-mix(in srgb, var(--card-accent, rgb(var(--overlay-rgb) / 0.2)) 70%, transparent);
-  box-shadow: 0 35px 90px color-mix(in srgb, var(--card-accent, #3b82f6) 35%, transparent);
+  @apply relative flex h-full flex-col overflow-hidden rounded-[32px] text-left;
 }
 
 .blog-card-media {
-  @apply relative h-56 w-full overflow-hidden;
+  @apply relative w-full px-3 pt-3;
 }
 
 .blog-card-media-placeholder {
-  @apply h-full w-full;
+  @apply h-56 w-full rounded-[20px];
   background: linear-gradient(135deg, rgb(var(--overlay-rgb) / 0.12), rgb(var(--overlay-rgb) / 0.04));
 }
 
 .blog-card-media img {
-  @apply h-full w-full object-cover transition duration-500 ease-out;
+  @apply h-56 w-full rounded-[20px] border object-cover;
+  border-color: rgb(var(--overlay-rgb) / 0.08);
 }
 
 /* Flat-background artwork (logos, diagrams) is shown whole on its own edge colour, which
    the sync script records, instead of being cropped mid-word. */
 .blog-card-media img.blog-card-img-contain {
-  @apply object-contain;
-}
-
-.blog-card:hover .blog-card-media img {
-  @apply scale-105;
-}
-
-.blog-card-media::after {
-  content: "";
-  @apply absolute inset-0 bg-gradient-to-t from-[var(--scrim)] via-[rgb(0_0_0/0.2)] to-transparent;
+  @apply object-contain px-5 py-6 sm:px-11;
 }
 
 .blog-card-pill {
-  @apply absolute left-4 top-4 inline-flex items-center rounded-full border px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] backdrop-blur;
+  @apply absolute left-6 top-6 inline-flex items-center rounded-full border px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] backdrop-blur;
   /* A solid dark chip: on a translucent white fill the label vanished over light covers. */
   border-color: rgb(var(--overlay-rgb) / 0.2);
   background-color: color-mix(in srgb, var(--ground) 82%, transparent);
@@ -60,7 +44,7 @@
 }
 
 .blog-card-title {
-  @apply text-2xl font-semibold;
+  @apply text-xl font-semibold;
   color: var(--text-strong);
 }
 

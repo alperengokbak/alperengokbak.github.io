@@ -1,18 +1,14 @@
 import { skillAreas } from "../data/skills.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import SectionHeader from "./SectionHeader.jsx";
 
 const SkillHighlights = () => {
   const { t } = useTranslation();
   return (
     <section className="section-shell" id="skills">
-      <div className="section-header">
-        <h2 className="section-title">{t("sections.skillsTitle")}</h2>
-
-        <p className="section-blurb">
-          What I do at work, grouped into four areas.
-        </p>
-
-      </div>
+      <SectionHeader title={t("sections.skillsTitle")}>
+        What I do at work, grouped into four areas.
+      </SectionHeader>
 
       <div className="skill-grid">
         {skillAreas.map((area) => (

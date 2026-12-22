@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard.js";
 import { CONTACT_EMAIL, buildMailto } from "../lib/contact.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import SectionHeader from "./SectionHeader.jsx";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
@@ -84,12 +85,9 @@ const ConnectSection = () => {
 
   return (
     <section className="section-shell" id="contact">
-      <div className="section-header">
-        <h2 className="section-title">{t("sections.contactTitle")}</h2>
-
-        <p className="section-blurb">{t("sections.contactBlurb")}</p>
-
-      </div>
+      <SectionHeader title={t("sections.contactTitle")}>
+        {t("sections.contactBlurb")}
+      </SectionHeader>
 
       <div className="connect-section">
         <form className="connect-card contact-form" onSubmit={handleSubmit}>

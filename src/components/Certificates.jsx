@@ -1,18 +1,14 @@
 import { certificates } from "../data/certificates.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import SectionHeader from "./SectionHeader.jsx";
 
 const Certificates = () => {
   const { t } = useTranslation();
   return (
     <section className="section-shell" id="certificates">
-      <div className="section-header">
-        <h2 className="section-title">{t("sections.certificatesTitle")}</h2>
-
-        <p className="section-blurb">
-          Microsoft Azure certifications from Fundamentals to Solutions Architect Expert, and an introductory Kubernetes course from The Linux Foundation.
-        </p>
-
-      </div>
+      <SectionHeader title={t("sections.certificatesTitle")}>
+        Microsoft Azure certifications from Fundamentals to Solutions Architect Expert, and an introductory Kubernetes course from The Linux Foundation.
+      </SectionHeader>
 
       <div className="certificate-grid">
         {certificates.map((certificate) => (

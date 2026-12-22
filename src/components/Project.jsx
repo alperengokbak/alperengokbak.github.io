@@ -4,6 +4,7 @@ import { projects, projectCategories } from "../data/projects.js";
 import { Link } from "react-router-dom";
 import { caseStudyForProject } from "../data/caseStudies.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import SectionHeader from "./SectionHeader.jsx";
 
 const ALL = "All";
 const FILTERS = [ALL, ...projectCategories];
@@ -31,14 +32,9 @@ export default function Project() {
 
   return (
     <section className="section-shell" id="projects">
-      <div className="section-header">
-        <h2 className="section-title">{t("sections.projectsTitle")}</h2>
-
-        <p className="section-blurb">
-          Notchpad, a macOS app I build in my own time, then my cloud and DevOps projects and the full-stack apps I built before I moved into infrastructure.
-        </p>
-
-      </div>
+      <SectionHeader title={t("sections.projectsTitle")}>
+        Notchpad, a macOS app I build in my own time, then my cloud and DevOps projects and the full-stack apps I built before I moved into infrastructure.
+      </SectionHeader>
 
       <div className="filter-bar" role="group" aria-label={t("projects.filterLabel")}>
         {FILTERS.map((f) => (

@@ -16,6 +16,18 @@
   pointer-events: none;
 }
 
+/* Keeps the copy readable over the skyline and melts the photo into the page below. */
+.hero-stage::after {
+  content: "";
+  @apply pointer-events-none absolute inset-0;
+  background: linear-gradient(
+    0deg,
+    var(--ground),
+    color-mix(in srgb, var(--ground) 80%, transparent) 45%,
+    color-mix(in srgb, var(--ground) 72%, transparent)
+  );
+}
+
 .hero-background {
   @apply absolute inset-0 h-full w-full object-cover select-none;
   opacity: var(--hero-image-opacity);
@@ -23,21 +35,19 @@
 }
 
 .hero-shell {
-  @apply relative z-10 flex min-h-[100dvh] w-full items-center justify-center px-4 pb-20 pt-24 lg:pt-32;
+  @apply relative z-10 flex min-h-[100dvh] w-full items-start justify-center px-4 pb-16 pt-28 sm:items-center lg:pt-32;
 }
 
 .hero-inner {
-  @apply relative mx-auto grid max-w-6xl gap-6 rounded-[40px] border p-6 sm:p-8 lg:gap-10 shadow-overlay backdrop-blur-2xl lg:grid-cols-[auto,1fr];
-  background-color: var(--hero-card);
-  border-color: rgb(var(--overlay-rgb) / 0.05);
+  @apply relative mx-auto grid w-full max-w-6xl gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16;
 }
 
 .hero-media {
-  @apply flex flex-col items-center gap-4 text-center lg:text-left;
+  @apply grid grid-cols-[84px_1fr] items-center justify-items-start gap-x-4 gap-y-1 sm:flex sm:flex-col sm:items-start sm:gap-4 lg:order-2 lg:items-center;
 }
 
 .hero-avatar {
-  @apply relative flex h-28 w-28 items-center sm:h-40 sm:w-40 lg:h-56 lg:w-56 justify-center overflow-hidden rounded-full border shadow-glow;
+  @apply relative row-span-2 flex h-[84px] w-[84px] items-center sm:h-40 sm:w-40 lg:h-72 lg:w-72 justify-center overflow-hidden rounded-full border shadow-glow;
   border-color: rgb(var(--overlay-rgb) / 0.1);
   background-color: rgb(var(--overlay-rgb) / 0.05);
 }
@@ -47,9 +57,9 @@
 }
 
 .hero-location {
-  @apply mt-1 lg:mt-4 inline-flex items-center gap-2 rounded-full border px-4 py-1 text-sm font-semibold;
+  @apply inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold sm:px-4 sm:text-sm lg:mt-4;
   border-color: rgb(var(--overlay-rgb) / 0.1);
-  background-color: rgb(var(--overlay-rgb) / 0.1);
+  background-color: var(--hero-chip);
   color: var(--text-strong);
 }
 
@@ -59,7 +69,7 @@
 }
 
 .hero-copy {
-  @apply flex flex-col gap-5 text-left max-w-2xl;
+  @apply flex max-w-[46rem] flex-col gap-3 text-left sm:gap-5;
 }
 
 .hero-eyebrow {
@@ -68,13 +78,13 @@
 }
 
 .hero-heading {
-  @apply text-5xl font-bold md:text-6xl;
+  @apply text-[2.35rem] font-bold leading-[1.05] md:text-6xl;
   color: var(--text-strong);
 }
 
 .hero-role {
-  @apply text-3xl font-semibold md:text-4xl;
-  color: var(--text-primary);
+  @apply text-[1.6rem] font-semibold leading-tight md:text-4xl;
+  color: var(--accent);
 }
 
 /* No `capitalize` here: the role strings arrive already cased from the locale file.
@@ -85,16 +95,16 @@
 }
 
 .hero-summary {
-  @apply text-lg leading-relaxed;
+  @apply order-2 text-base leading-relaxed sm:order-none sm:text-lg;
   color: var(--text-secondary);
 }
 
 .hero-actions {
-  @apply flex flex-wrap gap-4;
+  @apply order-1 flex flex-wrap gap-2.5 sm:order-none sm:gap-4;
 }
 
 .hero-btn {
-  @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition duration-300 hover:brightness-110;
+  @apply inline-flex items-center justify-center rounded-full px-[1.125rem] py-3 font-semibold sm:px-6 transition duration-300 hover:brightness-110;
 
   background-color: var(--accent);
   box-shadow: 0 18px 45px color-mix(in srgb, var(--accent) 40%, transparent);
@@ -114,7 +124,7 @@
 }
 
 .hero-social-links {
-  @apply mt-2 gap-1;
+  @apply gap-1 lg:rounded-full lg:px-3 lg:[background-color:var(--hero-chip)];
 }
 
 .hero-social-links .social-media-btn {
@@ -123,4 +133,23 @@
 
 .hero-social-links .social-media-btn svg {
   @apply h-6 w-6 object-contain;
+}
+
+@media (min-width: 1024px) {
+  .hero-heading {
+    font-size: clamp(4rem, 6.6vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+
+  /* Dark on the side with the text, open on the side with the photo. */
+  .hero-stage::after {
+    background: linear-gradient(0deg, var(--ground), transparent 32%),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--ground) 92%, transparent),
+        color-mix(in srgb, var(--ground) 72%, transparent) 45%,
+        color-mix(in srgb, var(--ground) 15%, transparent) 80%
+      );
+  }
 }
