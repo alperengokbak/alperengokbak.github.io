@@ -1,0 +1,60 @@
+.skill-ticker {
+  @apply relative z-10 overflow-hidden py-8 lg:py-10;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.skill-ticker-track {
+  @apply flex w-max min-w-full;
+}
+
+/* At least one screen wide each, so very wide monitors never show a gap. The gap is
+   padding on each word, not `gap`, so both copies are exactly the same width. */
+.skill-ticker-group {
+  @apply flex shrink-0 justify-around;
+  min-width: 100vw;
+}
+
+.skill-ticker-group li {
+  @apply whitespace-nowrap px-5 text-lg font-semibold lg:px-8 lg:text-2xl;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-ticker-track {
+    animation: skill-ticker 50s linear infinite;
+  }
+
+  @media (hover: hover) {
+    .skill-ticker:hover .skill-ticker-track {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* No motion: one copy, wrapped, so every word is still readable. */
+@media (prefers-reduced-motion: reduce) {
+  .skill-ticker {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .skill-ticker-track {
+    @apply w-full;
+  }
+
+  .skill-ticker-group {
+    @apply mx-auto max-w-6xl shrink flex-wrap justify-center gap-y-3;
+    min-width: 0;
+  }
+
+  .skill-ticker-group + .skill-ticker-group {
+    display: none;
+  }
+}
+
+@keyframes skill-ticker {
+  to { transform: translateX(-50%); }
+}

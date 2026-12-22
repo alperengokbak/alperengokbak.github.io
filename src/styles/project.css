@@ -42,6 +42,94 @@
   border-color: rgb(var(--overlay-rgb) / 0.08);
 }
 
+/* The featured project gets the full width, with its video beside the text on desktop. */
+.project-card-featured {
+  @apply w-full max-w-6xl;
+  height: auto;
+}
+
+.project-preview {
+  @apply relative;
+}
+
+.project-card-media video {
+  @apply block w-full rounded-3xl border object-cover;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-color: rgb(var(--overlay-rgb) / 0.08);
+}
+
+.project-preview-toggle {
+  @apply absolute bottom-3 right-6 flex h-11 w-11 items-center justify-center rounded-full transition duration-200;
+  background-color: rgb(0 0 0 / 0.55);
+  color: #fff;
+}
+
+.project-preview-toggle:hover {
+  background-color: rgb(0 0 0 / 0.8);
+}
+
+.project-preview-toggle:focus-visible {
+  @apply outline-none ring-2 ring-accent;
+}
+
+.project-preview-toggle svg {
+  @apply h-5 w-5;
+}
+
+@media (min-width: 1024px) {
+  .project-card-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .project-card-featured .project-card-media {
+    padding: 0.75rem 0 0.75rem 0.75rem;
+  }
+
+  .project-card-featured .project-preview-toggle {
+    right: 0.75rem;
+    bottom: 1.5rem;
+  }
+
+  .project-card-featured .project-card-body {
+    @apply p-10;
+  }
+
+  .project-card-featured .project-card-title {
+    @apply text-3xl;
+  }
+
+  .project-card-featured .project-card-actions {
+    @apply mt-2;
+  }
+}
+
+/* Marks an image that plays a video when pressed. */
+.play-badge {
+  @apply pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 items-center justify-center rounded-full;
+  translate: -50% -50%;
+  background-color: var(--accent);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  transition: scale 0.35s var(--ease-out);
+}
+
+.play-badge::before {
+  content: "";
+  width: 1.125rem;
+  height: 1.25rem;
+  margin-left: 0.25rem;
+  background-color: var(--accent-contrast);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+@media (hover: hover) {
+  button:hover > .play-badge {
+    scale: 1.12;
+  }
+}
+
 /* Wide wordmark artwork: show it whole instead of cropping it mid-word. */
 .project-card-media img.project-card-img-contain {
   @apply object-contain px-6 py-4;

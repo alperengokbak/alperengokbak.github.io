@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { caseStudyForProject } from "../data/caseStudies.js";
+import { hasDemo } from "../lib/projectDemo.js";
+import ProjectDemo from "./ProjectDemo.jsx";
 import { useTranslation } from "../i18n/useTranslation.js";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -14,7 +16,7 @@ const ACCENT_VAR = {
 };
 const accentFor = (category) => ACCENT_VAR[category] ?? "var(--cat-neutral)";
 
-const ProjectLightbox = ({ projects, index, onClose, onIndexChange }) => {
+const ProjectLightbox = ({ projects, index, onClose, onIndexChange, startPlaying = false }) => {
   const { t } = useTranslation();
   const dialogRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -77,6 +79,9 @@ const ProjectLightbox = ({ projects, index, onClose, onIndexChange }) => {
         return;
       }
 
+      // The video player uses the arrow keys to seek.
+      if (event.target instanceof HTMLVideoElement && event.key.startsWith("Arrow")) return;
+
       if (event.key === "ArrowRight") {
         step(1);
         return;
@@ -116,6 +121,7 @@ const ProjectLightbox = ({ projects, index, onClose, onIndexChange }) => {
   };
 
   const handleTouchStart = (e) => {
+    if (e.target instanceof HTMLVideoElement) return;
     touchStartX.current = e.changedTouches[0].clientX;
   };
 
@@ -154,7 +160,11 @@ const ProjectLightbox = ({ projects, index, onClose, onIndexChange }) => {
 
       <figure className="project-lightbox-panel" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
         <div className="project-lightbox-frame">
-          <img src={project.imgSrc} alt={`${project.title} preview`} className="project-lightbox-img" />
+          {hasDemo(project) ? (
+            <ProjectDemo key={project.title} project={project} startPlaying={startPlaying} />
+          ) : (
+            <img src={project.imgSrc} alt={`${project.title} preview`} className="project-lightbox-img" />
+          )}
         </div>
 
         <figcaption className="project-lightbox-caption">
@@ -179,7 +189,7 @@ const ProjectLightbox = ({ projects, index, onClose, onIndexChange }) => {
                 rel="noreferrer"
                 className="project-card-action project-card-action-secondary"
               >
-                {t("projects.watchDemo")}
+                {t("projects.watchOnYoutube")}
               </a>
             )}
             {project.link && (

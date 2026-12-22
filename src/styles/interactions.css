@@ -14,9 +14,16 @@
     translate: none;
   }
 
-  .reveal .section-title {
-    opacity: 0;
-    transition: opacity 0.8s;
+  .reveal .section-letter {
+    translate: 0 140%;
+    transition: translate 0.9s var(--ease-out);
+    transition-delay: calc(var(--i) * 32ms);
+  }
+
+  /* The letters rise, then a warm light passes over them once. */
+  .reveal.visible .section-letter {
+    translate: none;
+    animation: title-light 0.9s ease-in-out calc(500ms + var(--i) * 55ms) 1;
   }
 
   .reveal .section-word {
@@ -25,7 +32,6 @@
     transition-delay: calc(var(--i) * 32ms);
   }
 
-  .reveal.visible .section-title,
   .reveal.visible .section-word {
     opacity: 1;
   }
@@ -43,6 +49,13 @@
 
   .hero-background {
     animation: hero-settle 2.4s var(--ease-out) both;
+  }
+}
+
+@keyframes title-light {
+  45% {
+    color: var(--accent-soft);
+    text-shadow: 0 0 14px rgb(var(--accent-rgb) / 0.6);
   }
 }
 

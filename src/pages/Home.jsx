@@ -6,6 +6,7 @@ import heroLondon1600 from "../assets/hero/hero-london-1600.webp";
 import Blogs from "../components/Blogs.jsx";
 import Project from "../components/Project.jsx";
 import QuickFacts from "../components/QuickFacts.jsx";
+import SkillTicker from "../components/SkillTicker.jsx";
 import SkillHighlights from "../components/SkillHighlights.jsx";
 import ExperienceTimeline from "../components/ExperienceTimeline.jsx";
 import Education from "../components/Education.jsx";
@@ -135,7 +136,11 @@ export default function Home() {
       </section>
 
       <main className="site-content" id="main-content" ref={mainRef}>
-        <div className="section-slot"><QuickFacts /></div>
+        {/* Shares a slot with QuickFacts so that section's glow can fade out behind it. */}
+        <div className="section-slot">
+          <SkillTicker />
+          <QuickFacts />
+        </div>
 
         <div className="section-slot"><ExperienceTimeline /></div>
 

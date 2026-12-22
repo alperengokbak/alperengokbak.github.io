@@ -75,12 +75,12 @@ describe("ProjectLightbox", () => {
   it("renders action links conditionally", () => {
     const { rerender, props } = setup();
 
-    expect(screen.getByRole("link", { name: /watch demo/i })).toHaveAttribute("href", "https://youtube.com/watch?v=demo");
+    expect(screen.getByRole("link", { name: /watch on youtube/i })).toHaveAttribute("href", "https://youtube.com/watch?v=demo");
     expect(screen.getByRole("link", { name: /view project/i })).toHaveAttribute("href", "https://booking.example.com/");
 
     rerender(<ProjectLightbox {...props} index={2} />);
 
-    expect(screen.queryByRole("link", { name: /watch demo/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /watch on youtube/i })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /view project/i })).toHaveAttribute(
       "href",
       "https://github.com/alperengokbak/k8s-lab"

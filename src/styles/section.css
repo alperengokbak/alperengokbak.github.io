@@ -14,6 +14,23 @@
   max-width: var(--section-width);
 }
 
+/* The intro sits right beside its title, on a shared baseline. */
+@media (min-width: 1024px) {
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    column-gap: 2rem;
+  }
+
+  .section-header .section-title {
+    flex-shrink: 0;
+  }
+
+  .section-header .section-blurb {
+    margin-top: 0;
+  }
+}
+
 .eyebrow {
   @apply text-xs font-semibold uppercase tracking-[0.3em] text-accent-soft/80;
 }
@@ -22,6 +39,17 @@
   @apply text-[1.625rem] font-bold leading-tight lg:text-[2.125rem];
   letter-spacing: -0.025em;
   color: var(--text-strong);
+}
+
+/* The invisible edge the letters rise from. clip-path rather than overflow, which would
+   move the baseline; the extra room below keeps descenders whole. */
+.section-title-word {
+  @apply inline-block whitespace-nowrap;
+  clip-path: inset(-1em -1em -0.25em);
+}
+
+.section-letter {
+  @apply inline-block;
 }
 
 /* Body font and a much smaller size, so the title is clearly the headline. */

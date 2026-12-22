@@ -152,13 +152,15 @@ anyone on mobile or webmail.
 
 ## Vendored assets
 
-Nothing is fetched from a third party at runtime. Fonts, tech-stack icons, certification
+Nothing is fetched from a third party when the page loads. Fonts, tech-stack icons, certification
 badges and blog cover images are all committed under `src/assets/` and served from the
 same origin. This keeps the page working when a CDN is unavailable, and means no visitor
 request reaches Google Fonts, jsDelivr, or Unsplash — which matters for GDPR.
 
 The `index.html` Content-Security-Policy is written to match: `default-src 'self'` with no
-external asset origins allowed.
+external asset origins allowed. The one exception is `frame-src`: when a visitor presses play
+on a project demo, the video is embedded from `youtube-nocookie.com`. Nothing is requested
+from YouTube before that.
 
 | Directory | Contents | Source |
 |---|---|---|
@@ -167,6 +169,7 @@ external asset origins allowed.
 | `assets/cert-badges/` | Certification badges | Microsoft Learn, Simple Icons |
 | `assets/blog-covers/` | Blog cover photos | Unsplash (Unsplash License) |
 | `assets/social-icons/` | Social logos, downscaled to 96px | Official brand kits |
+| `assets/project-videos/` | Notchpad launch video, 720p, and its poster | `docs/notchpad-launch.mp4` in the notchpad repo |
 | `assets/hero/` | Hero background at 800/1200/1600w | — |
 
 To refresh the fonts: `node scripts/fetch-fonts.mjs`.

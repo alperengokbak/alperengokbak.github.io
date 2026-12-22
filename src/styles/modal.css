@@ -26,6 +26,26 @@
   object-fit: contain;
 }
 
+/* Sized from the height left over by the caption, so a 16:9 player always fits. */
+.project-demo {
+  @apply block border-0;
+  width: min(92vw, 1100px, calc((90vh - 14rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+}
+
+.project-demo-poster {
+  @apply relative cursor-pointer p-0;
+}
+
+.project-demo-poster img {
+  @apply h-full w-full object-cover;
+}
+
+.project-demo-poster:focus-visible {
+  @apply outline-none ring-2 ring-inset ring-accent;
+}
+
 .project-lightbox-caption {
   @apply flex flex-shrink-0 flex-col gap-3 border-t p-5 md:p-6;
   border-color: rgb(var(--overlay-rgb) / 0.1);
@@ -91,5 +111,9 @@
     @apply w-full rounded-b-none;
     max-width: 100%;
     max-height: 92vh;
+  }
+
+  .project-demo {
+    width: 100%;
   }
 }

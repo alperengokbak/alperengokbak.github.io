@@ -1,13 +1,38 @@
 import { render, screen, within } from "../test/utils.jsx";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import Project from "./Project.jsx";
 
 const renderProjects = () => render(<Project />);
-const cardTriggers = () => screen.getAllByRole("button", { name: /open a larger preview of/i });
+const cardTriggers = () => screen.getAllByRole("button", { name: /^(open a larger preview of|play the) /i });
 const filter = (name) => screen.getByRole("button", { name });
 
+beforeEach(() => {
+  // jsdom has no media playback.
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+});
+
 describe("Project", () => {
+  it("plays a demo on the site, and contacts YouTube only after that click", async () => {
+    const user = userEvent.setup();
+    const { container } = renderProjects();
+    expect(container.querySelector("iframe")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: /play the Booking Hotel demo/i }));
+
+    expect(screen.getByTitle("Booking Hotel demo video")).toHaveAttribute(
+      "src",
+      "https://www.youtube-nocookie.com/embed/SRnzqtjv-tE?autoplay=1&rel=0"
+    );
+
+    await user.click(screen.getByRole("button", { name: /next project/i }));
+
+    expect(document.querySelector("iframe")).toBeNull();
+    expect(screen.getByRole("dialog")).toHaveAccessibleName(/Prescription Management/);
+    expect(document.querySelector(".project-demo-poster")).not.toBeNull();
+  });
+
   it("shows every project under the All filter", () => {
     renderProjects();
     expect(cardTriggers()).toHaveLength(8);
@@ -55,7 +80,7 @@ describe("Project", () => {
     const user = userEvent.setup();
     renderProjects();
 
-    const trigger = screen.getByRole("button", { name: /open a larger preview of Booking Hotel/i });
+    const trigger = screen.getByRole("button", { name: /play the Booking Hotel demo/i });
     trigger.focus();
     await user.keyboard("{Enter}");
 
@@ -76,7 +101,7 @@ describe("Project", () => {
     const user = userEvent.setup();
     renderProjects();
 
-    await user.click(screen.getByRole("button", { name: /open a larger preview of Booking Hotel/i }));
+    await user.click(screen.getByRole("button", { name: /play the Booking Hotel demo/i }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
 
     await user.click(filter("Cloud"));
