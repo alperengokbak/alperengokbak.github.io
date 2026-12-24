@@ -39,7 +39,7 @@ export const projects = [
     imgSrc: azureDevOpsTerraformCover,
     diagram: "azure",
     description:
-      "Azure DevOps pipelines provisioning VNets, subnets, AKS, and storage accounts with policy compliance, drift detection, and auto-approvals.",
+      "Azure DevOps pipelines provisioning VNets, subnets, AKS, VMs, and storage accounts with policy compliance, drift detection, and auto-approvals.",
     badges: ["Azure DevOps", "Terraform", "AKS"],
     category: "Cloud",
   },

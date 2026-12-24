@@ -48,7 +48,7 @@ const ArchitectureDiagram = ({ name, title, running = false }) => {
       {edges.map((edge, i) => (
         <g key={edge.d} style={{ "--step": i }}>
           <path className={`arch-edge ${edge.rule ? "arch-edge-rule" : ""}`} d={edge.d} />
-          {!edge.rule && <path className="arch-packet" d={edge.d} pathLength="100" />}
+          {!edge.rule && <path className={`arch-packet ${edge.long ? "arch-packet-long" : ""}`} d={edge.d} pathLength="100" />}
         </g>
       ))}
 

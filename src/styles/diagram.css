@@ -67,6 +67,12 @@
   opacity: 0;
 }
 
+/* The dash is a share of the route, so a long route needs a smaller share. */
+.arch-packet-long {
+  stroke-dasharray: 3 200;
+  stroke-dashoffset: 4;
+}
+
 /* One pass takes 3.6s: each step starts as the one before it lands. */
 @media (prefers-reduced-motion: no-preference) {
   .arch-running .arch-packet {
