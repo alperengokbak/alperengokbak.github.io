@@ -1,42 +1,123 @@
-.tech-stack-grid {
-  @apply grid w-full max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-3;
+.tech-map {
+  @apply w-full max-w-6xl rounded-[36px] p-4 sm:p-8;
 }
 
-.tech-stack-card {
-  @apply rounded-3xl p-6 text-left;
+.tech-map-field {
+  @apply relative h-[600px] md:h-[480px];
 }
 
-.tech-stack-title {
-  @apply mb-4 text-xl font-semibold;
+.tech-map-lines {
+  @apply absolute inset-0 h-full w-full;
+}
+
+.tech-map-lines-wide {
+  @apply hidden md:block;
+}
+
+.tech-map-lines-narrow {
+  @apply md:hidden;
+}
+
+.tech-map-lines line {
+  stroke: rgb(var(--overlay-rgb) / 0.13);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.35s;
+}
+
+.tech-map-lines line.is-lit {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  animation: line-flow 0.9s linear infinite;
+}
+
+@keyframes line-flow {
+  to { stroke-dashoffset: -12; }
+}
+
+.tech-node {
+  @apply absolute flex flex-col items-center gap-1.5;
+  left: var(--narrow-x);
+  top: var(--narrow-y);
+  /* Centres the icon, not icon plus label, on its point so the lines meet it. */
+  translate: -50% -1.5rem;
+  transform-origin: 50% 1.5rem;
+  width: 7rem;
+  transition: scale 0.45s var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .tech-node {
+    left: var(--x);
+    top: var(--y);
+    width: 8.5rem;
+    translate: -50% -1.75rem;
+    transform-origin: 50% 1.75rem;
+  }
+}
+
+/* A light tile behind every mark: AWS, Helm and Linux are dark artwork. */
+.tech-node img {
+  @apply h-12 w-12 rounded-2xl object-contain p-2 md:h-14 md:w-14 md:p-2.5;
+  background-color: var(--icon-tile);
+  box-shadow: 0 0 0 4px var(--surface-deep), 0 0 0 5.5px color-mix(in srgb, var(--hue) 65%, transparent);
+  filter: brightness(0.62);
+  transition: box-shadow 0.35s, filter 0.35s;
+}
+
+.tech-node span {
+  @apply rounded-full px-2 text-xs font-semibold md:text-sm;
+  background-color: var(--surface-deep);
+  color: var(--text-muted);
+  transition: color 0.35s;
+}
+
+.tech-node:is(.is-near, .is-active) img {
+  filter: none;
+}
+
+.tech-node:is(.is-near, .is-active) span {
   color: var(--text-strong);
 }
 
-.tech-pill {
-  @apply mr-2 mb-2 inline-flex rounded-full border px-3 py-1 text-sm;
-  border-color: rgb(var(--overlay-rgb) / 0.1);
-  background-color: color-mix(in srgb, var(--ground-raised) 70%, transparent);
-  color: var(--text-primary);
+.tech-node.is-active {
+  scale: 1.14;
 }
 
-.tech-icon-grid {
-  @apply grid w-full gap-3;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+.tech-node.is-near img {
+  box-shadow: 0 0 0 4px var(--surface-deep), 0 0 0 6px var(--hue);
 }
 
-.tech-icon-chip {
-  @apply flex w-full items-center gap-3 rounded-2xl border px-3 py-2 shadow-inner shadow-black/20 backdrop-blur transition-transform duration-200 ease-out hover:-translate-y-1 hover:scale-105 hover:border-accent/60 hover:[background-color:rgb(var(--overlay-rgb)/0.1)];
-  border-color: rgb(var(--overlay-rgb) / 0.1);
-  background-color: rgb(var(--overlay-rgb) / 0.05);
+.tech-node.is-active img {
+  box-shadow: 0 0 0 4px var(--surface-deep), 0 0 0 6.5px var(--accent), 0 0 42px rgb(var(--accent-rgb) / 0.55);
 }
 
-/* Light tile behind every mark, same treatment as the timeline logos. Several brand
-   icons (AWS, Helm, Linux) are dark artwork and disappeared on the dark chip. */
-.tech-icon-chip img {
-  @apply h-9 w-9 flex-shrink-0 rounded-lg object-contain p-1;
-  background-color: rgb(var(--overlay-rgb) / 0.95);
+.tech-node:focus-visible {
+  @apply rounded-2xl outline-none ring-2 ring-accent;
 }
 
-.tech-icon-chip span {
-  @apply text-sm font-medium;
-  color: var(--text-strong);
+.tech-map-foot {
+  @apply mt-6 flex flex-col gap-3 border-t pt-5 md:flex-row md:items-center md:justify-between;
+  border-color: rgb(var(--overlay-rgb) / 0.08);
+}
+
+.tech-map-caption {
+  @apply min-h-[3rem] text-base md:min-h-0;
+  color: var(--text-secondary);
+}
+
+.tech-map-caption strong {
+  color: var(--accent);
+}
+
+.tech-map-key {
+  @apply flex flex-wrap gap-x-5 gap-y-1 text-sm;
+  color: var(--text-muted);
+}
+
+.tech-map-key li::before {
+  content: "";
+  @apply mr-2 inline-block h-2 w-2 rounded-full;
+  background-color: var(--hue);
 }

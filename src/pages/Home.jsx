@@ -1,4 +1,4 @@
-import photo from "../assets/my_photo.webp";
+import photo from "../assets/my_photo_cutout.webp";
 import heroLondon800 from "../assets/hero/hero-london-800.webp";
 import heroLondon1200 from "../assets/hero/hero-london-1200.webp";
 import heroLondon1600 from "../assets/hero/hero-london-1600.webp";

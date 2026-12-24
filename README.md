@@ -57,6 +57,7 @@ src/
     useTheme.js            light/dark with OS-preference following
     useDocumentMeta.js     per-route <title> and description
   lib/contact.js           contact email + mailto builder
+  lib/morph.js             card-to-preview animation
   styles/                  one stylesheet per section, imported by styles.css
     theme.css              the colour tokens both themes are built from
   assets/                  all images, icons and fonts (see below)
@@ -72,6 +73,16 @@ scripts/
 **Editing content.** Everything the site says lives in `src/data/`. Components render it;
 they don't own it. To update your experience, projects, certificates, or skills, edit the
 matching file there.
+
+| To change | Edit |
+|---|---|
+| The animated diagram on a project card | `src/data/diagrams.js`, then `diagram: "<name>"` on the project |
+| The tool map (positions and which tools connect) | `src/data/techMap.js`; tests fail if a tool in `techStack.js` has no place or no link |
+| The icon on a blog cover | `icon` in `CURATION` in `src/data/blogs.js`; the drawings are in `BlogCover.jsx` |
+
+**Opening a project.** `src/lib/morph.js` grows the card into the preview with the View
+Transitions API. Browsers without it, and visitors who ask for reduced motion, get the
+preview straight away.
 
 ## Themes
 
@@ -133,8 +144,11 @@ Deep links work on GitHub Pages because the build copies `dist/index.html` to
 800px WebP (Medium's own PNGs run 260–720 kB). It commits only when something changed.
 
 Editorial control stays in `src/data/blogs.js`: a `HIDDEN` list keeps older posts off the
-site, and `CURATION` sets the topic label and accent colour. New posts appear
+site, and `CURATION` sets the topic label, accent colour and cover icon. New posts appear
 automatically with sensible defaults.
+
+The page draws its own dark cover for every post (`BlogCover.jsx`), so the downloaded
+Medium covers are kept in the repo but not shown.
 
 Run it locally with `node scripts/sync-blogs.mjs`.
 
@@ -167,7 +181,7 @@ from YouTube before that.
 | `assets/fonts/` | IBM Plex Sans, Space Grotesk (woff2, latin + latin-ext) | `scripts/fetch-fonts.mjs` |
 | `assets/tech-icons/` | Tech stack SVGs | devicon v2.16.0 |
 | `assets/cert-badges/` | Certification badges | Microsoft Learn, Simple Icons |
-| `assets/blog-covers/` | Blog cover photos | Unsplash (Unsplash License) |
+| `assets/blog-covers/` | Medium cover images, not shown at the moment | `scripts/sync-blogs.mjs` |
 | `assets/social-icons/` | Social logos, downscaled to 96px | Official brand kits |
 | `assets/project-videos/` | Notchpad launch video, 720p, and its poster | `docs/notchpad-launch.mp4` in the notchpad repo |
 | `assets/hero/` | Hero background at 800/1200/1600w | — |

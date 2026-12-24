@@ -10,20 +10,36 @@
   @apply relative w-full px-3 pt-3;
 }
 
-.blog-card-media-placeholder {
-  @apply h-56 w-full rounded-[20px];
-  background: linear-gradient(135deg, rgb(var(--overlay-rgb) / 0.12), rgb(var(--overlay-rgb) / 0.04));
-}
-
-.blog-card-media img {
-  @apply h-56 w-full rounded-[20px] border object-cover;
+/* Every post gets the same dark cover, lit from below in its topic colour. */
+.blog-cover {
+  @apply relative flex h-56 w-full items-center justify-center overflow-hidden rounded-[20px] border;
   border-color: rgb(var(--overlay-rgb) / 0.08);
+  background: radial-gradient(ellipse 75% 85% at 50% 115%, color-mix(in srgb, var(--card-accent) 42%, transparent), transparent),
+    var(--ground-sunken);
 }
 
-/* Flat-background artwork (logos, diagrams) is shown whole on its own edge colour, which
-   the sync script records, instead of being cropped mid-word. */
-.blog-card-media img.blog-card-img-contain {
-  @apply object-contain px-5 py-6 sm:px-11;
+.blog-cover::before {
+  content: "";
+  @apply absolute inset-0;
+  background-image: radial-gradient(rgb(var(--overlay-rgb) / 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(transparent, #000);
+  mask-image: linear-gradient(transparent, #000);
+}
+
+.blog-cover-icon {
+  @apply relative h-24 w-24;
+  fill: none;
+  stroke: var(--card-accent);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--card-accent) 55%, transparent));
+  transition: scale 0.5s var(--ease-out);
+}
+
+.blog-card:hover .blog-cover-icon {
+  scale: 1.1;
 }
 
 .blog-card-pill {

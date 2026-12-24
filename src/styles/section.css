@@ -87,8 +87,7 @@
    The two radial layers are the light that follows the pointer (see useScrollReveal). */
 .quick-fact-card,
 .skill-card,
-.tech-stack-card,
-.certificate-card,
+.tech-map,
 .timeline-body,
 .project-card,
 .blog-card,
@@ -111,8 +110,7 @@
 @media (hover: hover) {
   .quick-fact-card:hover,
   .skill-card:hover,
-  .tech-stack-card:hover,
-  .certificate-card:hover,
+  .tech-map:hover,
   .timeline-body:hover,
   .project-card:hover,
   .blog-card:hover,
@@ -122,8 +120,6 @@
 
   .quick-fact-card:hover,
   .skill-card:hover,
-  .tech-stack-card:hover,
-  .certificate-card:hover,
   .project-card:hover,
   .blog-card:hover {
     transform: translateY(-3px);

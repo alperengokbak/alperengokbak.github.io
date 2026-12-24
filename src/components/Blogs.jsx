@@ -1,5 +1,6 @@
 import { posts } from "../data/blogs.js";
 import { useTranslation } from "../i18n/useTranslation.js";
+import BlogCover from "./BlogCover.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 
 export default function Blogs() {
@@ -23,19 +24,7 @@ export default function Blogs() {
           >
             {}
             <div className="blog-card-media">
-              {post.image ? (
-                <img
-                  src={post.image}
-                  alt=""
-                  width="800"
-                  height="450"
-                  loading="lazy"
-                  className={post.imageBg ? "blog-card-img-contain" : undefined}
-                  style={post.imageBg ? { backgroundColor: post.imageBg } : undefined}
-                />
-              ) : (
-                <div className="blog-card-media-placeholder" aria-hidden="true" />
-              )}
+              <BlogCover icon={post.icon} />
               <span className="blog-card-pill">{post.topic}</span>
 
             </div>

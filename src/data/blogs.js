@@ -13,14 +13,17 @@ const TOPIC_ACCENT = {
 
 export const accentFor = (topic) => `var(--topic-${TOPIC_ACCENT[topic] ?? "neutral"})`;
 
+// Used for new posts until they get an icon of their own below.
+const TOPIC_ICON = { Containers: "box", Azure: "network", Kubernetes: "wheel", Security: "tunnel", Python: "asterisk" };
+
 const CURATION = [
-  { match: "writing-secure-and-efficient-dockerfiles", topic: "Containers" },
-  { match: "how-to-provision-a-windows-365-cloud-pc", topic: "Azure" },
-  { match: "how-i-converted-a-windows-iso", topic: "Azure" },
-  { match: "building-a-secure-wireguard-vpn-server", topic: "Security" },
-  { match: "creating-multi-node-kubernetes-cluster", topic: "Kubernetes" },
-  { match: "what-is-dockerize-and-dockerize-your-project", topic: "DevOps" },
-  { match: "demystifying-args-and-kwargs-in-python", topic: "Python" },
+  { match: "writing-secure-and-efficient-dockerfiles", topic: "Containers", icon: "shield-box" },
+  { match: "how-to-provision-a-windows-365-cloud-pc", topic: "Azure", icon: "cloud-pc" },
+  { match: "how-i-converted-a-windows-iso", topic: "Azure", icon: "disc" },
+  { match: "building-a-secure-wireguard-vpn-server", topic: "Security", icon: "tunnel" },
+  { match: "creating-multi-node-kubernetes-cluster", topic: "Kubernetes", icon: "wheel" },
+  { match: "what-is-dockerize-and-dockerize-your-project", topic: "DevOps", icon: "box" },
+  { match: "demystifying-args-and-kwargs-in-python", topic: "Python", icon: "asterisk" },
 ];
 
 const TOPIC_KEYWORDS = {
@@ -45,6 +48,7 @@ export const topicFromTags = (tags) => {
 export const posts = generatedPosts
   .filter((post) => !HIDDEN.some((slug) => post.slug.includes(slug)))
   .map((post) => {
-    const topic = curationFor(post.slug)?.topic ?? topicFromTags(post.tags);
-    return { ...post, topic, accent: accentFor(topic) };
+    const curated = curationFor(post.slug);
+    const topic = curated?.topic ?? topicFromTags(post.tags);
+    return { ...post, topic, accent: accentFor(topic), icon: curated?.icon ?? TOPIC_ICON[topic] ?? "page" };
   });

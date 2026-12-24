@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import ArchitectureDiagram from "./ArchitectureDiagram.jsx";
+import { morph } from "../lib/morph.js";
 import ProjectLightbox from "./ProjectLightbox";
 import { projects, projectCategories } from "../data/projects.js";
 import { Link } from "react-router-dom";
@@ -26,12 +28,18 @@ export default function Project() {
 
   const filtered = activeFilter === ALL ? projects : projects.filter((p) => p.category === activeFilter);
 
-  const open = (i, play = false) => {
+  const cards = useRef(new Map());
+
+  const show = (i, play = false) => {
     setStartPlaying(play);
     setOpenIndex(i);
   };
 
-  const closeLightbox = () => setOpenIndex(null);
+  // The card grows into the preview, and shrinks back into whichever card is showing.
+  const open = (i, play) => morph(cards.current.get(filtered[i].title), "open", () => show(i, play));
+
+  const closeLightbox = () =>
+    morph(cards.current.get(filtered[openIndex]?.title), "close", () => setOpenIndex(null));
 
   const changeFilter = (next) => {
     setOpenIndex(null);
@@ -41,6 +49,10 @@ export default function Project() {
   const renderCard = (project, i) => (
     <article
       key={project.title}
+      ref={(node) => {
+        if (node) cards.current.set(project.title, node);
+        else cards.current.delete(project.title);
+      }}
       className={`project-card ${project.featured ? "project-card-featured" : ""}`}
       style={{ "--project-accent": accentFor(project.category) }}
     >
@@ -58,14 +70,18 @@ export default function Project() {
           onClick={() => open(i, hasDemo(project))}
           aria-label={t(hasDemo(project) ? "projects.playDemo" : "projects.openPreview", { title: project.title })}
         >
-          <img
-            src={project.imgSrc}
-            alt={project.title}
-            width="640"
-            height="384"
-            loading="lazy"
-            className={project.imgFit === "contain" ? "project-card-img-contain" : undefined}
-          />
+          {project.diagram ? (
+            <ArchitectureDiagram name={project.diagram} title={project.title} />
+          ) : (
+            <span className="browser-frame">
+              <span className="browser-bar" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              <img src={project.imgSrc} alt={project.title} width="640" height="384" loading="lazy" />
+            </span>
+          )}
           {hasDemo(project) && <span className="play-badge" aria-hidden="true" />}
         </button>
       )}
@@ -149,7 +165,7 @@ export default function Project() {
         projects={filtered}
         index={openIndex}
         onClose={closeLightbox}
-        onIndexChange={(next) => open(next)}
+        onIndexChange={(next) => show(next)}
         startPlaying={startPlaying}
       />
 

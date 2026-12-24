@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { caseStudyForProject } from "../data/caseStudies.js";
 import { hasDemo } from "../lib/projectDemo.js";
+import ArchitectureDiagram from "./ArchitectureDiagram.jsx";
 import ProjectDemo from "./ProjectDemo.jsx";
 import { useTranslation } from "../i18n/useTranslation.js";
 
@@ -162,6 +163,8 @@ const ProjectLightbox = ({ projects, index, onClose, onIndexChange, startPlaying
         <div className="project-lightbox-frame">
           {hasDemo(project) ? (
             <ProjectDemo key={project.title} project={project} startPlaying={startPlaying} />
+          ) : project.diagram ? (
+            <ArchitectureDiagram key={project.title} name={project.diagram} title={`${project.title} preview`} running />
           ) : (
             <img src={project.imgSrc} alt={`${project.title} preview`} className="project-lightbox-img" />
           )}

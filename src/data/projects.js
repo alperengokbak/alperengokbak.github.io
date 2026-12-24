@@ -27,6 +27,7 @@ export const projects = [
     title: "Automated Cloud Infrastructure with Terraform & AWS",
     timeframe: "11/2024 - 12/2024",
     imgSrc: terraformAwsCover,
+    diagram: "aws",
     description:
       "Terraform blueprints that spin up VPC, ALB, EC2, RDS, and S3 with IAM guardrails, plus GitHub Actions lint/plan gates cutting release toil in half.",
     badges: ["Terraform", "AWS", "GitHub Actions"],
@@ -36,6 +37,7 @@ export const projects = [
     title: "Azure DevOps Terraform Platform",
     timeframe: "06/2025 - 08/2025",
     imgSrc: azureDevOpsTerraformCover,
+    diagram: "azure",
     description:
       "Azure DevOps pipelines provisioning VNets, subnets, AKS, and storage accounts with policy compliance, drift detection, and auto-approvals.",
     badges: ["Azure DevOps", "Terraform", "AKS"],
@@ -45,7 +47,7 @@ export const projects = [
     title: "Multi-node Kubernetes Cluster",
     timeframe: "kubeadm lab",
     imgSrc: kubernetesImg,
-    imgFit: "contain",
+    diagram: "kubernetes",
     description:
       "A Kubernetes cluster I built from scratch with kubeadm on Ubuntu VMs in Multipass, with a control-plane node, a worker node, containerd as the runtime and Flannel for pod networking.",
     badges: ["Kubernetes", "kubeadm", "containerd"],

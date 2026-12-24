@@ -130,12 +130,6 @@
   }
 }
 
-/* Wide wordmark artwork: show it whole instead of cropping it mid-word. */
-.project-card-media img.project-card-img-contain {
-  @apply object-contain px-6 py-4;
-  background-color: var(--ground-sunken);
-}
-
 /* Sits in the card body, not over the image, where it vanished on light screenshots. */
 .project-card-pill {
   @apply -mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] tabular-nums;

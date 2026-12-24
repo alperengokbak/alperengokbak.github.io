@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 
 const CARDS =
-  ".quick-fact-card, .skill-card, .tech-stack-card, .certificate-card, .timeline-body, .project-card, .blog-card, .connect-section";
+  ".quick-fact-card, .skill-card, .tech-map, .timeline-body, .project-card, .blog-card, .connect-section";
 const REVEALED =
-  ".section-header, .quick-fact-card, .skill-card, .tech-stack-card, .certificate-card, .timeline-item, .project-card, .blog-card, .connect-section";
+  ".section-header, .quick-fact-card, .skill-card, .tech-map, .certificate-badge-item, .timeline-item, .project-card, .blog-card, .connect-section";
 
 /* All the scroll and pointer motion inside <main>. Classes are added here rather than in
    the markup, so anything mounted later (a filtered project card) is simply visible. */
